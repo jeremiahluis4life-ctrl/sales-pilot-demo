@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sales Pilot — Visual Demo &amp; Scope Document</title>
+<meta name="claude:search" content="A visual demo and scope document for Sales Pilot, a simple CRM for small businesses. It shows high-fidelity mockups of the dashboard, enquiry capture, pipeline board, follow-up queue and message templates in light and dark frosted-glass styles, followed by the screen flow, the feature list and what is out of scope. Similar to a product pitch deck or a client proposal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap">
+<style>
+:root{--ink:#0c0c0f;--mut:#6b7080;--line:#dcdfe6;--blue:#2458e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#efefef,#f7f7f7 600px,#f3f3f5);-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg{display:block}
+.sym{position:absolute;width:0;height:0}
+
+/* ---------- document chrome (4 sizes: display, h2, body, small) ---------- */
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:1.02;margin:0}
+h1{font-size:clamp(46px,8vw,92px)}
+h2{font-size:clamp(34px,5.2vw,60px)}
+h1 em,h2 em{font-weight:300}
+.g{color:#a3a6b0}
+.sub{color:var(--mut);font-size:clamp(16px,1.5vw,18px);line-height:1.5;margin:16px auto 0;max-width:620px}
+.sec{position:relative}
+.page{max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,120px) clamp(14px,4vw,48px) clamp(40px,6vw,70px);text-align:center}
+.chip{display:inline-flex;gap:9px;align-items:center;padding:8px 15px;border-radius:99px;background:#fff;box-shadow:0 1px 2px #0001,0 6px 20px #0000000d;font-size:13px;color:#3a3d48;margin-bottom:26px}
+.chip i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px #22c55e33}
+.stage{margin:46px auto 0;max-width:1120px}
+.cap{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:26px;flex-wrap:wrap}
+.cap b{background:var(--ink);color:#fff;font-weight:500;font-size:13px;padding:10px 18px;border-radius:99px}
+.cap span{font-size:13px;color:var(--mut)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1000px;margin:36px auto 0;text-align:left;font-size:14px;line-height:1.5;color:#555a68}
+.notes.two{grid-template-columns:repeat(2,1fr);max-width:720px}
+.notes p{margin:0;padding-top:14px;border-top:1px solid var(--line)}
+.notes b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:3px}
+
+/* floating glass pill nav */
+.nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(980px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 20px;border-radius:99px;background:#ffffffb8;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 1px 2px #0001,0 10px 34px #00000014}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.logo i{width:20px;height:20px;border-radius:7px;background:var(--ink);position:relative}
+.logo i:after{content:"";position:absolute;left:5px;top:5px;width:10px;height:10px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,#4f86ff,#19c7b0);transform:rotate(-45deg)}
+.nav nav{display:flex;align-items:center;gap:4px}
+.nav nav a,.nav nav button{white-space:nowrap;font:inherit;font-size:13px;color:#454956;text-decoration:none;padding:8px 12px;border-radius:99px;transition:background .2s,color .2s;border:0;background:none;cursor:pointer}
+.nav nav a:hover,.nav nav button:hover{background:#0000000a;color:var(--ink)}
+.nav nav a.btn{background:var(--ink);color:#fff;font-weight:500;padding:9px 16px}
+.nav nav a.btn:hover{background:#2c2c33}
+.nav nav button.btn{background:var(--ink);color:#fff;font-weight:500;padding:9px 16px;display:inline-flex;gap:8px;align-items:center}.nav nav button.btn:hover{background:#2c2c33;color:#fff}
+.nav nav button i{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,#fff 50%,#6b6b72 50%);box-shadow:0 0 0 1px #fff6}
+
+/* ---------- browser + phone frames ---------- */
+.win{container-type:inline-size;background:#fff;border-radius:16px;box-shadow:0 2px 6px #0000000a,0 40px 90px -24px #0000003d,0 0 0 1px #0000000f;overflow:hidden;text-align:left;position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.win>*{font-size:1cqw}
+.bar{height:3.4em;display:flex;align-items:center;gap:.7em;padding:0 1.4em;background:#fafafb;border-bottom:1px solid #ececf0;position:relative}
+.bar i{width:.95em;height:.95em;border-radius:50%;background:#ddd}
+.bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.url{flex:0 1 34em;margin:0 auto;background:#ececf0;border-radius:99px;padding:.45em 1em;text-align:center;color:#5d6270;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd{position:absolute;right:1.4em;font-size:.85em;color:#5d6270}
+.win:has(.ui.dk){background:#050506;box-shadow:0 2px 6px #0000000a,0 40px 90px -24px #000000a0,0 0 0 1px #ffffff14}
+.win:has(.ui.dk)>.bar{background:#101012;border-color:#ffffff14}.win:has(.ui.dk) .url{background:#ffffff12;color:#b4b4ba}.win:has(.ui.dk) .sd{color:#a0a0a6}
+.row2{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:44px 40px;margin-top:46px}
+.pair{display:grid;grid-template-columns:1fr;gap:40px;margin:46px auto 0;max-width:1120px}
+.sc .kc{min-height:7.4em;padding:.9em;gap:.3em}.sc .kc strong{font-size:1.75em;margin-top:.05em}.sc .kc .gl2,.sc .kc hr,.sc .kc .see,.sc .kc .mt{display:none}
+.sc .kc .kh{font-size:.82em}.sc .kc .ci{width:1.9em;height:1.9em}.sc .kc .ci svg.ic{width:1em;height:1em}
+.sc .gg{flex-direction:row;align-items:center;gap:.9em;padding:.8em 1em}.sc .gg .gw{width:9.5em;flex:none;margin:0}.sc .gg .gv{top:40%}.sc .gg .gv strong{font-size:2.1em;margin:0}.sc .gg .gv .b,.sc .gg .gv .mt{display:none}
+.sc .gg .gt{display:grid;gap:.35em;font-size:.85em}.sc .gg .gt .mt{font-size:.9em}
+.sc .stp{gap:.3em;margin-top:.4em}.sc .sg{padding:.6em .65em;min-height:5em;gap:.6em}.sc .sg b{font-size:1.3em}.sc .sg small{font-size:.66em}.sc .sg em{font-size:.62em;margin-top:.3em}.sc .sg em .xl{display:none}
+.pair .win{width:100%}
+.ph{container-type:inline-size;width:min(300px,84vw);aspect-ratio:300/620;background:#0b0b0d;border-radius:14%/6.8%;padding:8px;box-shadow:0 2px 6px #0000000a,0 40px 80px -24px #00000050,inset 0 0 0 1.5px #3a3a40;position:relative;margin:0 auto}
+.ph .sc{height:100%;border-radius:36px;overflow:hidden;position:relative;font-size:3.6cqw;display:block;min-height:0}
+.ph .isl{position:absolute;z-index:3;top:.9em;left:50%;transform:translateX(-50%);width:7.5em;height:2em;border-radius:99px;background:#0b0b0d}
+.st{display:flex;justify-content:space-between;padding:1.25em 2em .3em;font-size:.82em;font-weight:500}
+.phw{display:flex;flex-direction:column;align-items:center}
+
+/* ---------- product UI: light + frosted dark, with mixed contrast (.inv) ---------- */
+.ui{--bgi:radial-gradient(80% 55% at 92% 0%,#d9e5ff,transparent 62%),radial-gradient(60% 45% at 0% 100%,#d6f3ee,transparent 62%),#eef1f7;--card:#ffffffcc;--ink:#0d0f14;--mut:#596073;--line:#e1e5ee;--chip:#eff2f8;--sh:0 .1em .3em #1a2a5010,0 1.2em 3em -1em #1a2a5024;--sb:linear-gradient(176deg,#2d66f2 0%,#1540c4 46%,#081c6b 100%);--sbfg:#e9f0ff;--hero:#0c0e13;--herofg:#fff;--pill:#0c0e13;--pillfg:#fff;--bar:#cddbf6;--glass:blur(12px);
+--new:#2456d6;--con:#a05f08;--rep:#0b7a74;--won:#12803f;--lost:#8f5757;--od:#c2271d;--cold:#1f6fa8;--due:#c2570c;
+display:flex;background:var(--bgi);color:var(--ink);line-height:1.35}
+.ui.dk{--bgi:radial-gradient(50% 40% at 12% 0%,#ffffff0a,transparent 70%),radial-gradient(40% 40% at 100% 95%,#6b7cff0a,transparent 70%),linear-gradient(160deg,#0b0b0d,#050506);--card:#ffffff0d;--ink:#f5f5f7;--mut:#8e8e93;--line:#ffffff14;--chip:#ffffff0f;--sh:inset 0 1px 0 #ffffff0f,0 1px 2px #000,0 10px 24px -8px #000c,0 30px 70px -24px #000;--sb:#ffffff0d;--sbfg:#f5f5f7;--hero:#f5f5f7;--herofg:#0b0b0d;--pill:#f5f5f7;--pillfg:#0b0b0d;--bar:#ffffff26;--glass:blur(16px) saturate(1.3);
+--new:#8fb0ff;--con:#f0b45a;--rep:#5fd6cc;--won:#6fdc9a;--lost:#d6a3a3;--od:#ff8a80;--cold:#86c6f2;--due:#ffa966}
+.ui svg.ic{width:1.2em;height:1.2em;flex:none}
+.sb{width:16em;flex:none;margin:1em;border-radius:1.8em;background:var(--sb);color:var(--sbfg);padding:1.4em 1em;display:flex;flex-direction:column;gap:.15em;box-shadow:0 1.2em 3em -1em #0a2a9a55}
+.dk .sb{border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff1c;backdrop-filter:var(--glass)}
+.ws{display:flex;align-items:center;gap:.7em;margin-bottom:.8em;padding:0 .3em}
+.ws .nm{font-size:.95em}.ws .sm{color:inherit;opacity:.6}
+.sb h6{margin:1.1em .8em .35em;font-size:.7em;letter-spacing:.13em;text-transform:uppercase;opacity:.55;font-weight:500}
+.sb a{display:flex;align-items:center;gap:.7em;padding:.6em .8em;border-radius:.9em;font-size:.95em;opacity:.86}
+.sb a.on{background:#ffffff2e;opacity:1;font-weight:500;box-shadow:inset 0 0 0 1px #ffffff22}
+.dk .sb a.on{background:var(--hero);color:var(--herofg);box-shadow:0 .4em 1.2em -.4em #0007}
+.sb small{margin-left:auto;background:#ffffff2b;border-radius:99px;padding:.05em .6em;font-size:.8em}
+.dk .sb a.on small{background:#0000001a}
+.sb .foot{margin-top:auto;font-size:.76em;background:#ffffff1c;border-radius:1.1em;padding:1em;line-height:1.45;opacity:.9}
+.mn{flex:1;min-width:0;padding:1.6em 2em 2em 1em;display:flex;flex-direction:column;gap:1.2em}
+.top{display:flex;align-items:center;gap:1em}
+.top h3{margin:0;font-weight:400;font-size:2em;letter-spacing:-.025em;line-height:1.1}
+.top p{margin:.25em 0 0;color:var(--mut);font-size:.95em}
+.top .sp{margin-left:auto;display:flex;gap:.7em;align-items:center}
+.search{background:var(--card);box-shadow:var(--sh);border:1px solid var(--line);border-radius:99px;padding:.65em 1.1em;color:var(--mut);font-size:.9em;width:16em;display:flex;gap:.6em;align-items:center;white-space:nowrap;overflow:hidden;backdrop-filter:var(--glass)}
+.pill{display:inline-flex;align-items:center;gap:.5em;border-radius:99px;padding:.7em 1.3em;font-size:.92em;font-weight:500;background:var(--pill);color:var(--pillfg);white-space:nowrap;line-height:1.2}
+.pill.w{background:var(--card);color:var(--ink);box-shadow:var(--sh);border:1px solid var(--line)}
+.pill.tx{background:none;color:var(--mut);padding-inline:.7em}
+.pill.s{padding:.5em 1em;font-size:.84em}
+.pill.g{background:color-mix(in srgb,var(--won) 16%,transparent);color:var(--won)}
+.pill svg.ic{width:1.1em;height:1.1em}
+.card{background:var(--card);border-radius:1.8em;box-shadow:var(--sh);padding:1.4em;border:1px solid var(--line);backdrop-filter:var(--glass)}
+.card h4{margin:0 0 .9em;font-weight:500;font-size:1.1em;display:flex;align-items:center;gap:.6em}
+.card h4 small{margin-left:auto;font-weight:400;color:var(--mut);font-size:.8em}
+.seg{display:inline-flex;background:var(--chip);border-radius:99px;padding:.25em;gap:.1em;font-size:.88em;border:1px solid var(--line)}
+.seg span{padding:.4em 1em;border-radius:99px;color:var(--mut);white-space:nowrap}
+.seg .on{background:var(--pill);color:var(--pillfg);font-weight:500}
+.ci{width:2.6em;height:2.6em;border-radius:.85em;display:grid;place-items:center;color:#fff;flex:none;box-shadow:inset 0 1px 0 #ffffff55}
+.ci.bl{background:linear-gradient(#5b8fff,#2458e6)}.ci.or{background:linear-gradient(#ffac52,#f2730f)}.ci.cy{background:linear-gradient(#5ed3f0,#14a3c9)}.ci.gr{background:linear-gradient(#45dc8f,#16a05a)}.ci.pu{background:linear-gradient(#a283ff,#6a45e8)}.ci.rd{background:linear-gradient(#ff8077,#e23d33)}
+.ci svg.ic{width:1.3em;height:1.3em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+.kpi{display:flex;flex-direction:column;min-height:11.4em}
+.kt{display:flex;justify-content:space-between;align-items:flex-start;gap:.5em;margin-bottom:auto}
+.kpi strong{font-size:3.5em;font-weight:300;letter-spacing:-.045em;line-height:1;margin-top:.5em}
+.kpi span.l{color:var(--mut);font-size:.92em;margin-top:.35em}
+sup{font-size:.4em;vertical-align:top;margin-right:.12em;position:relative;top:.5em;opacity:.7}
+.g2{display:grid;grid-template-columns:1.75fr 1fr;gap:1em}
+.fun{display:grid;gap:.5em}
+.fr{display:grid;grid-template-columns:6.5em 1fr 6em;align-items:center;gap:.8em;font-size:.93em}
+.fr .tr{height:2.2em;background:var(--chip);border-radius:99px;overflow:hidden;display:flex}
+.fr .f{height:100%;border-radius:99px;background:var(--bar)}
+.fr .f.hero{background:linear-gradient(90deg,#2f6bff,#19c7b0)}
+.fr .f.lost{background:color-mix(in srgb,var(--lost) 50%,transparent);margin-left:.2em}
+.fr b{font-weight:500;text-align:right}.fr b small{color:var(--mut);font-weight:400;margin-left:.3em}
+.dr{font-size:.8em;color:var(--mut);padding-left:7.3em}
+.qa a{display:flex;align-items:center;gap:.8em;padding:.6em .8em;border-radius:1.1em;background:var(--chip);margin-bottom:.5em;font-weight:500;font-size:.95em}
+.qa a:last-child{margin:0}.qa a svg.arr{margin-left:auto;opacity:.45}
+.qa .ci{width:2.2em;height:2.2em;border-radius:.7em}.qa .ci svg.ic{width:1.1em;height:1.1em}
+.row{display:flex;align-items:center;gap:.9em;padding:.8em 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0;padding-top:0}
+.av{width:2.6em;height:2.6em;border-radius:50%;display:grid;place-items:center;font-weight:500;font-size:.82em;background:hsl(var(--h) 75% 91%);color:hsl(var(--h) 55% 28%);flex:none}
+.dk .av{background:hsl(var(--h) 22% 28%);color:hsl(var(--h) 70% 88%)}
+.sb .av{background:#ffffff2e;color:#fff;font-size:.95em}
+.nm{font-weight:500}.sm{color:var(--mut);font-size:.88em}
+.fl{flex:1;min-width:0}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b{display:inline-flex;align-items:center;gap:.4em;font-size:.84em;font-weight:500;padding:.25em .7em;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap;line-height:1.3}
+.b:before{content:"";width:.48em;height:.48em;border-radius:50%;background:var(--c)}
+.b.n{--c:var(--new)}.b.c{--c:var(--con)}.b.r{--c:var(--rep)}.b.w{--c:var(--won)}.b.l{--c:var(--lost)}.b.o{--c:var(--od)}.b.g{--c:var(--cold)}.b.d{--c:var(--due)}
+.b.o:before{border-radius:.1em;transform:rotate(45deg)}.b.g:before{border-radius:.1em}
+.src{width:1.7em;height:1.7em;border-radius:.55em;display:inline-grid;place-items:center;color:#fff;flex:none}
+.src svg.ic{width:1em;height:1em}
+.src.w{background:#22b455}.src.i{background:linear-gradient(45deg,#f9a03f,#e1306c,#7b3fe4)}.src.p{background:#475266}.src.r{background:#8b5cf6}.src.k{background:#f59e0b}.src.j{background:#0ea5a4}
+.cp{display:inline-block;padding:.45em 1em;border-radius:99px;background:var(--chip);font-size:.9em;white-space:nowrap;border:1px solid var(--line)}
+.cp.on{background:var(--pill);color:var(--pillfg);font-weight:500;border-color:transparent}
+.chips{display:flex;gap:.5em;flex-wrap:wrap}
+.att .row{padding:.7em 0}
+
+/* capture */
+.cols{display:grid;grid-template-columns:1.7fr 1fr;gap:1em;align-items:start}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:1em 1.2em}
+.fg .full{grid-column:1/-1}
+.fd label{display:flex;justify-content:space-between;font-size:.82em;color:var(--mut);margin-bottom:.4em;font-weight:500}
+.fd label i{font-style:normal;font-weight:400}
+.in{background:var(--chip);border:1px solid var(--line);border-radius:1em;padding:.8em 1em;min-height:2.9em;display:flex;align-items:center;gap:.6em;font-size:.95em}
+.in.ta{align-items:flex-start;min-height:6em;line-height:1.5}
+.in .mu{color:var(--mut)}
+.mark{display:inline-block;font-size:.72em;font-weight:500;padding:.2em .7em;border-radius:99px;background:#fff3cd;color:#8a5a00;margin-left:.5em;vertical-align:middle}
+.dk .mark{background:#ffffff1a;color:#f5f5f7}
+.acts{display:flex;gap:.7em;align-items:center;margin-top:1.1em}
+.toast{align-self:center;background:var(--pill);color:var(--pillfg);border-radius:99px;padding:.75em 1.3em;display:flex;gap:1.2em;align-items:center;font-size:.92em;box-shadow:0 1em 2.4em -.8em #0005}
+.toast u{text-decoration:none;opacity:.7}
+.step{display:flex;align-items:center;gap:.6em;font-size:.9em;color:var(--mut)}
+.step b{width:1.7em;height:1.7em;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:.85em;font-weight:500;color:var(--ink)}
+.step.dn b{background:var(--won);color:#fff}.step.on{color:var(--ink);font-weight:500}.step.on b{background:var(--pill);color:var(--pillfg)}
+.step+.step:before{content:"";width:2.4em;height:1px;background:var(--line);margin-right:.2em}
+.sum{display:flex;gap:1.2em;align-items:center;flex-wrap:wrap}
+.sum .meter{flex:1;min-width:10em;height:.8em;border-radius:99px;background:var(--chip);overflow:hidden;display:flex;gap:.15em}
+.sum .meter i{display:block;height:100%;background:linear-gradient(90deg,#2f6bff,#19c7b0);border-radius:99px}.sum .meter i+i{background:var(--od);opacity:.85}
+.tbl{display:grid;grid-template-columns:1.5fr 1.5fr .95fr 2fr .95fr .95fr 1fr;align-items:center;font-size:.9em}
+.tbl>*{padding:.75em .5em;border-top:1px solid var(--line);min-width:0}
+.tbl>.th{border-top:0;color:var(--mut);font-size:.82em;font-weight:500;padding-top:0}
+.tbl .bad{color:var(--od);font-weight:500;background:color-mix(in srgb,var(--od) 10%,transparent);border-radius:.6em;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--od) 45%,transparent)}
+.tbl .why{grid-column:1/-1;border-top:0;padding:.2em .5em .8em;color:var(--od);font-size:.92em;display:flex;gap:.6em;align-items:center}
+.rad{display:flex;gap:1.6em;flex-wrap:wrap;font-size:.92em}
+.rad span{display:flex;gap:.5em;align-items:center}
+.rad i{width:1.1em;height:1.1em;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mut)}.rad i.on{box-shadow:inset 0 0 0 .32em var(--bg,#fff),inset 0 0 0 1em var(--pill)}
+
+/* board */
+.tool{display:flex;gap:.6em;align-items:center}
+.bd{display:grid;grid-template-columns:1fr 1fr 1fr .8fr .62fr;gap:.9em;align-items:start}
+.cl .ch{display:flex;align-items:center;gap:.5em;font-weight:500;margin-bottom:.15em}
+.cl .ch small{background:var(--chip);border-radius:99px;padding:0 .6em;font-weight:500;color:var(--mut)}
+.cl .tv{color:var(--mut);font-size:.82em;margin-bottom:.7em}
+.lc{background:var(--card);border-radius:1.3em;padding:.9em;box-shadow:var(--sh);border:1px solid var(--line);margin-bottom:.7em;display:grid;gap:.4em;font-size:.9em;backdrop-filter:var(--glass)}
+.lc.na{border-color:color-mix(in srgb,var(--od) 42%,transparent)}
+.lc .l1{display:flex;align-items:center;gap:.5em;font-weight:500}
+.lc .l3{display:flex;gap:.3em;flex-wrap:wrap}
+.lc .l4{display:flex;align-items:center;gap:.5em;color:var(--mut);font-size:.9em}
+.lc .l4 b{color:var(--ink);font-weight:500;margin-left:auto}
+.lc.sm1{padding:.7em .9em;gap:.25em}
+.lc .av{width:1.9em;height:1.9em;font-size:.7em}
+.more{color:var(--mut);font-size:.82em;text-align:center;padding:.3em}
+.pn{width:27em;flex:none;margin:1em 1em 1em 0;background:var(--card);border:1px solid var(--line);border-radius:1.8em;box-shadow:var(--sh);padding:1.5em;display:flex;flex-direction:column;gap:1em;font-size:.95em;backdrop-filter:var(--glass)}
+.pn hr{border:0;border-top:1px solid var(--line);margin:0}
+.pn h5{margin:0 0 .5em;font-size:.78em;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.pn .hd{display:flex;gap:.8em;align-items:center}
+.pn .hd h3{margin:0;font-weight:500;font-size:1.45em;letter-spacing:-.02em;line-height:1.1}
+.x{margin-left:auto;width:2.6em;height:2.6em;border-radius:50%;background:var(--chip);display:grid;place-items:center;color:var(--mut)}
+.sel1{display:inline-flex;align-items:center;gap:.6em;border:1px solid var(--line);border-radius:99px;padding:.4em 1em;font-size:.9em;font-weight:500;background:var(--chip)}
+.kv{display:flex;justify-content:space-between;gap:1em;padding:.4em 0;font-size:.92em}.kv span:first-child{color:var(--mut)}
+.ib{width:2.4em;height:2.4em;border-radius:50%;background:var(--chip);display:grid;place-items:center}
+.note{background:var(--chip);border-radius:1.1em;padding:.8em 1em;font-size:.9em;line-height:1.45}
+.note small{display:block;color:var(--mut);margin-top:.3em;font-size:.85em}
+
+/* due today + templates */
+.dcols{display:grid;grid-template-columns:1fr 17em;gap:1em;align-items:start}
+.grp{display:flex;align-items:center;gap:.6em;font-weight:500;margin:.2em 0 .6em}.grp small{color:var(--mut);font-weight:400}
+.item{background:var(--card);border:1px solid var(--line);border-radius:1.5em;padding:1em 1.1em;box-shadow:var(--sh);margin-bottom:.7em;backdrop-filter:var(--glass)}
+.item .rw{display:flex;align-items:center;gap:.9em}
+.item.done{opacity:.62}
+.item.done .nm{text-decoration:line-through;text-decoration-color:var(--mut)}
+.draft{background:var(--chip);border-radius:1.2em;padding:1em 1.1em;margin-top:.9em;font-size:.93em;line-height:1.55}
+.draft small{display:flex;align-items:center;gap:.5em;color:var(--mut);margin-bottom:.4em;font-size:.82em}
+mark{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inherit;border-radius:.3em;padding:0 .25em}
+.dk mark{background:#ffffff1f}
+.item .acts{margin-top:.9em}
+.gauge{text-align:center;border-radius:1.8em;padding:1.4em}
+.gauge svg{margin:.4em auto 0;width:12em}
+.gauge strong{display:block;font-size:2.6em;font-weight:300;letter-spacing:-.04em;line-height:1;margin-top:-.9em}
+.gauge span{opacity:.62;font-size:.9em}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap}
+.tabs .cp small{opacity:.55;margin-left:.3em}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.tg .item{margin:0;display:flex;flex-direction:column}
+.tg .draft{flex:1;margin-top:.8em}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+.mini .item{margin:0;padding:1em}
+.mini p{margin:.4em 0 0;color:var(--mut);font-size:.88em;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* phone ui */
+.sc.ui{flex-direction:column}
+.sc .pad{padding:.6em 1.2em 0;display:flex;flex-direction:column;gap:.8em;height:calc(100% - 6.8em);overflow:hidden}
+.sc .tab{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:.7em .4em 1.5em;background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);font-size:.7em;color:var(--mut)}
+.ui:not(.dk) .sc .tab,.sc.ui:not(.dk) .tab{background:#ffffffe6}
+.sc .tab span{display:flex;flex-direction:column;align-items:center;gap:.25em}.sc .tab .on{color:var(--ink);font-weight:500}
+.sc .tab svg.ic{width:2em;height:2em}
+.sc .fab{position:absolute;right:1.1em;bottom:6em;width:3.6em;height:3.6em;border-radius:50%;background:var(--pill);color:var(--pillfg);display:grid;place-items:center;box-shadow:0 .8em 1.6em -.4em #0006;z-index:2}
+.sc h3{margin:0;font-weight:400;font-size:1.65em;letter-spacing:-.02em;line-height:1.15}
+.sc .k2{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.sc .card{border-radius:1.4em;padding:1em}
+.sc .kpi{min-height:6.4em}.sc .kpi strong{font-size:2.5em;margin-top:.25em}.sc .kpi .ci{width:2em;height:2em;border-radius:.65em}.sc .kpi .ci svg.ic{width:1em;height:1em}
+.sc .kpi span.l{font-size:.8em}
+.sc .item{padding:.9em;border-radius:1.3em;margin:0}
+.sc .pill{font-size:.85em;padding:.65em 1em}.sc .pill.s{font-size:.8em}
+.sc .fr{grid-template-columns:4.6em 1fr 2.4em;font-size:.82em;gap:.5em}
+.sc .fr .tr{height:1.2em}
+.pbar{height:.5em;border-radius:99px;background:var(--chip);overflow:hidden}.pbar i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#2f6bff,#19c7b0);border-radius:99px}
+.save{position:absolute;left:1em;right:1em;bottom:1.2em;justify-content:center;padding:1em;font-size:.95em;box-shadow:0 .8em 1.6em -.6em #0006}
+
+/* mixed contrast: black in light, white in dark (reel 3 interplay). Keep LAST. */
+.ui .inv{--ink:var(--herofg);--mut:color-mix(in srgb,var(--herofg) 62%,transparent);--chip:color-mix(in srgb,var(--herofg) 13%,transparent);--line:color-mix(in srgb,var(--herofg) 18%,transparent);--bar:color-mix(in srgb,var(--herofg) 30%,transparent);--card:color-mix(in srgb,var(--herofg) 14%,transparent);--pill:var(--herofg);--pillfg:var(--hero);background:var(--hero);color:var(--herofg);border-color:transparent;backdrop-filter:none}
+.ui .inv .ci:not(.bl,.or,.cy,.gr,.pu,.rd){background:color-mix(in srgb,var(--herofg) 18%,transparent);box-shadow:none;color:var(--herofg)}
+.ui .inv mark{background:color-mix(in srgb,var(--herofg) 18%,transparent)}
+.ui .inv .b{filter:brightness(1.75)}.ui.dk .inv .b{filter:brightness(.5)}
+.ui .inv .pill.g{background:color-mix(in srgb,var(--herofg) 14%,transparent);color:var(--herofg)}
+
+/* ---------- flow ---------- */
+.flow{max-width:1100px;margin:44px auto 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.flow svg{min-width:760px;width:100%;height:auto;font-family:"Hanken Grotesk","Segoe UI",sans-serif}
+.flow text{font-size:15px;fill:#14151a;text-anchor:middle}.flow .s{font-size:12px;fill:#7a7f8d}
+.flow .nd{fill:#fff;stroke:#e1e4ec;filter:drop-shadow(0 6px 14px #00000012)}
+
+/* ---------- features bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:46px;text-align:left}
+.t{background:#fff;border-radius:28px;padding:28px;box-shadow:0 1px 2px #0000000a,0 20px 50px -24px #00000026;border:1px solid #ececf0;display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.t h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.t p{margin:0;font-size:14px;line-height:1.55;color:var(--mut)}
+.t .n{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.t.k{background:var(--ink);color:#fff;border-color:transparent}.t.k p,.t.k .n{color:#ffffffa6}
+.t .ci{width:42px;height:42px;border-radius:14px}.t .ci svg{width:20px;height:20px}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
+.t small{font-size:13px;color:#8a8f9c}
+
+/* ---------- scope band (dark glass contrast) ---------- */
+.band{background:radial-gradient(120% 100% at 50% 0%,#151517,#050506 70%);color:#f5f5f7}
+.band .sub{color:#8e8e93}
+.sc3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px;text-align:left}
+.gl{background:#ffffff0d;border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff14;backdrop-filter:blur(16px);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+#scope .gl{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;align-items:center;column-gap:14px}#scope .gl>:not(.ci):not(h3){grid-column:1/-1}
+.inv mark{background:#3d7bff59;color:#fff}.dk .inv mark{background:#2f6bff26;color:#0c0c0f}
+.gl h3{margin:0;font-size:18px;font-weight:500}
+.gl ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px;line-height:1.5;color:#b4b4ba}
+.gl li{padding-left:20px;position:relative}.gl li:before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;border:1.5px solid #6b6b72}
+.gl .ci{width:42px;height:42px;border-radius:14px}.gl .ci svg{width:20px;height:20px}
+.gl .tag{margin-top:auto;font-size:13px;color:#8e8e93}
+.band .note2{margin:30px auto 0;font-size:14px;color:#8e8e93;max-width:560px}
+
+/* ---------- closing card ---------- */
+.end{padding:30px 20px 60px;text-align:center}
+.endc{max-width:520px;margin:0 auto;background:var(--ink);color:#fff;border-radius:28px;padding:28px;box-shadow:0 20px 60px -28px #0000004d;display:flex;flex-direction:column;gap:6px;align-items:center}
+.endc i{width:46px;height:46px;border-radius:15px;background:#fff;display:block;position:relative;margin-bottom:8px}
+.endc i:after{content:"";position:absolute;left:13px;top:13px;width:20px;height:20px;border-radius:50% 50% 50% 0;background:linear-gradient(135deg,#4f86ff,#19c7b0);transform:rotate(-45deg)}
+.endc b{font-weight:500;font-size:17px}.endc span{font-size:13px;color:#ffffffa6}
+
+/* cover */
+.cov{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:center;margin-top:50px;text-align:left}
+.cov .c1,.cov .c2,.cov .c3{background:#fff;border-radius:28px;padding:28px;box-shadow:0 20px 50px -26px #00000030;border:1px solid #ececf0;font-size:15px;line-height:1.6;color:#454956}
+.cov .c1{padding:34px}
+.cov b{display:block;font-weight:500;font-size:17px;color:var(--ink);margin-bottom:8px}
+.cov .rt{display:grid;gap:16px}
+.cov .c2{background:var(--ink);color:#ffffffb8;border-color:transparent}.cov .c2 b{color:#fff}
+.cov .c2 .chips{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}.cov .c2 .cp{background:#ffffff1f;color:#fff;font-size:13px;display:inline-block;padding:6px 12px;border-radius:99px}
+
+/* ---------- realism layer: ambient glow, deep glass, grain, hairlines, device depth ---------- */
+.ui{--glass:blur(28px) saturate(160%);position:relative;isolation:isolate;
+--bgi:radial-gradient(46% 42% at 88% 4%,#8fb4ff99,transparent 70%),radial-gradient(40% 40% at 8% 92%,#5fe0cc88,transparent 70%),radial-gradient(34% 30% at 55% 46%,#b9c9ff66,transparent 70%),linear-gradient(160deg,#eaf0fb,#dfe8f6);
+--sh:inset 0 1px 0 #ffffffb8,0 1px 2px #1a2a5014,0 6px 16px -4px #1a2a5018,0 28px 60px -20px #1a2a5036}
+.ui.dk{--bgi:radial-gradient(50% 40% at 12% 0%,#ffffff0a,transparent 70%),radial-gradient(40% 40% at 100% 95%,#6b7cff0a,transparent 70%),linear-gradient(160deg,#0b0b0d,#050506);
+--sh:inset 0 1px 0 #ffffff0f,0 1px 2px #000,0 10px 24px -8px #000c,0 30px 70px -24px #000}
+.ui::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ui.dk::after{opacity:.07}
+.card,.item,.pn,.lc,.sb{position:relative}
+.card::before,.item::before,.pn::before,.lc::before,.sb::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(180deg,#ffffffd9,#ffffff00 62%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.dk .card::before,.dk .item::before,.dk .pn::before,.dk .lc::before,.dk .sb::before{background:linear-gradient(180deg,#ffffff47,#ffffff00 62%)}
+.ui .sb{backdrop-filter:var(--glass)}
+.pill{background-image:linear-gradient(180deg,#ffffff30,#ffffff00 55%);box-shadow:inset 0 1px 0 #ffffff40,0 .35em .9em -.35em #0007}
+.pill.w,.pill.g,.pill.tx{background-image:none}
+.pill.w{box-shadow:var(--sh)}.pill.tx,.pill.g{box-shadow:none}
+.dk .pill:not(.w,.t,.g){box-shadow:inset 0 1px 0 #fff,0 .35em .9em -.35em #000a}
+.spark{width:42%;height:2.2em;color:inherit;opacity:.85;overflow:visible}
+.tgl{display:inline-block;flex:none;width:2.9em;height:1.7em;border-radius:99px;background:linear-gradient(#3b82ff,#1f5fe0);position:relative;box-shadow:inset 0 .12em .3em #0006,inset 0 -1px 0 #ffffff44}
+.tgl:after{content:"";position:absolute;top:.14em;right:.14em;width:1.42em;height:1.42em;border-radius:50%;background:linear-gradient(#fff,#e9ecf2);box-shadow:0 .1em .35em #0005,inset 0 -1px 0 #0001}
+.tgl.off{background:linear-gradient(#c9ced9,#dfe3ec)}.tgl.off:after{right:auto;left:.14em}
+.dk .tgl.off{background:linear-gradient(#ffffff26,#ffffff14)}
+.tr2{display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:.92em;padding:.5em 0}
+/* device realism */
+.ph{box-shadow:0 2px 6px #0000000a,0 50px 90px -26px #00000066,inset 0 0 0 1.5px #55555c,inset 0 0 0 3.5px #121214,inset 0 1px 0 4px #ffffff10}
+.ph:before{content:"";position:absolute;left:-3px;top:17%;width:3px;height:6%;border-radius:2px 0 0 2px;background:linear-gradient(90deg,#222,#4a4a52);box-shadow:0 38px 0 #3a3a42,0 76px 0 #3a3a42}
+.ph:after{content:"";position:absolute;right:-3px;top:25%;width:3px;height:11%;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#4a4a52,#222)}
+.ph .sc:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff2e 0%,#ffffff00 30%,#ffffff00 78%,#ffffff12 100%)}
+.ph .sc.ui::after{opacity:1;mix-blend-mode:normal;background-image:linear-gradient(115deg,#ffffff2e 0%,#ffffff00 30%,#ffffff00 78%,#ffffff12 100%)}
+.cov .phw{position:relative;perspective:1600px}
+.cov .ph{transform:rotateY(-12deg) rotateX(4deg) rotateZ(1deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.cov .phw:after{content:"";position:absolute;left:8%;right:-6%;bottom:-26px;height:34px;background:radial-gradient(closest-side,#00000055,transparent);filter:blur(8px);z-index:-1}
+#dash .stage{perspective:2600px;position:relative}
+#dash .win{transform:rotateX(4deg) scale(.985);transform-origin:50% 100%}
+#dash .stage:after{content:"";position:absolute;left:6%;right:6%;bottom:-34px;height:46px;background:radial-gradient(closest-side,#00000040,transparent);filter:blur(12px);z-index:-1}
+@media (hover:hover){#dash .win:hover{transform:rotateX(2deg) scale(.99) translateY(-4px)}}
+
+/* ===== reel-3 finish: floating rail, pill nav, mono icons, tone-stepped KPIs ===== */
+.ui{--rail:#0c0e13;--railfg:#fff;--g1:#e3e3e6;--g2:#d2d2d6;font-variant-numeric:tabular-nums;
+--bgi:radial-gradient(60% 40% at 85% -5%,#fffffff2,transparent 70%),radial-gradient(50% 40% at 0% 100%,#ffffff88,transparent 70%),linear-gradient(#ececee,#dedee1)}
+.ui.dk{--rail:#ffffff1a;--railfg:#f5f5f7;--g1:#1a1a1d;--g2:#232327}
+.dk .card::before,.dk .item::before,.dk .pn::before,.dk .lc::before,.dk .sb::before{background:linear-gradient(180deg,#ffffff24,#ffffff00 62%)}
+.ui.dk .sb{border:1px solid #ffffff14}
+.ui .sb{position:absolute;z-index:6;left:1.6em;top:13em;width:4.4em!important;margin:0;padding:.8em;border-radius:99px;background:var(--rail);color:var(--railfg);overflow:hidden;gap:.25em;align-items:stretch;transition:width .35s cubic-bezier(.2,.7,.2,1),border-radius .35s;box-shadow:inset 0 1px 0 #ffffff26,0 1.4em 2.6em -1em #000a,0 .2em .6em #0003}
+.ui .sb:hover{width:15.5em!important;border-radius:2.2em}
+.ui .sb .ws,.ui .sb h6,.ui .sb .foot{display:none}
+.ui .sb a{height:2.8em;width:2.8em;padding:0 .7em;gap:.9em;border-radius:99px;white-space:nowrap;overflow:hidden;opacity:.8;transition:width .35s cubic-bezier(.2,.7,.2,1),background .2s;position:relative;flex:none}
+.ui .sb:hover a{width:100%;opacity:.92}
+.ui .sb a svg.ic{width:1.35em;height:1.35em}
+.ui .sb a.on{background:#ffffff2e;opacity:1;box-shadow:none}
+.ui.dk .sb a.on{background:#f5f5f7;color:#0b0b0d}
+.ui .sb small{background:#ffffff26}.ui.dk .sb a.on small{background:#0000001a}
+.ui .sb a:nth-of-type(4):after{content:"";position:absolute;left:1.8em;top:.55em;width:.55em;height:.55em;border-radius:50%;background:#ff453a;box-shadow:0 0 0 .15em var(--rail)}
+.ui .sb:hover a:nth-of-type(4):after{display:none}
+.ui .sb:after{content:"";flex:none;width:1.3em;height:1.3em;border-radius:50%;box-shadow:inset -.45em -.15em 0 0 currentColor;margin:.7em 0 .5em .75em;opacity:.75}
+.ui .mn{padding:1.4em 2em 2em 6.8em!important;gap:1.1em}
+/* rail sits in the flex row so its hover width pushes .mn instead of covering it */
+.ui .sb{position:relative;left:auto;top:auto;margin:13em 0 0 1.6em;align-self:flex-start}
+.ui .mn{padding-left:1.4em!important;transition:padding .35s}
+.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1em}
+.brand{display:flex;align-items:center;gap:.8em;min-width:0}
+.brand .nm,.brand .sm{white-space:nowrap}
+.mk{width:2.8em;height:2.8em;border-radius:.9em;background:var(--hero);position:relative;flex:none;box-shadow:0 .5em 1em -.4em #0006}
+.mk:after{content:"";position:absolute;inset:.85em;background:var(--herofg);clip-path:polygon(0 0,100% 0,100% 40%,40% 100%,0 100%)}
+.pn2{display:flex;gap:.15em;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.3em;box-shadow:var(--sh);backdrop-filter:var(--glass)}
+.pn2 span{padding:.55em 1.05em;border-radius:99px;font-size:.88em;white-space:nowrap;display:inline-flex;align-items:center;gap:.5em}
+.pn2 small{font-size:.8em;opacity:.6}
+.ui:has(.sb a:nth-of-type(1).on) .pn2 span:nth-child(1),.ui:has(.sb a:nth-of-type(3).on) .pn2 span:nth-child(2),.ui:has(.sb a:nth-of-type(4).on) .pn2 span:nth-child(3),.ui:has(.sb a:nth-of-type(5).on) .pn2 span:nth-child(4){background:var(--pill);color:var(--pillfg);font-weight:500}
+.avs{justify-self:end;display:flex;gap:.6em;align-items:center}
+.avs .bell{width:2.6em;height:2.6em;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.avs .bell:after{content:"";width:.9em;height:.9em;border-radius:.5em .5em .2em .2em;box-shadow:inset 0 0 0 .14em currentColor}
+.avs .bell:before{content:"";position:absolute;right:.6em;top:.6em;width:.5em;height:.5em;border-radius:50%;background:#ff453a}
+.ui .ci,.ui .ci.bl,.ui .ci.or,.ui .ci.cy,.ui .ci.gr,.ui .ci.pu,.ui .ci.rd{background:var(--chip);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:50%;display:grid;place-items:center}
+.ui .ci svg.ic{width:1.2em;height:1.2em;margin:0}
+.ui .src,.ui .src.w,.ui .src.i,.ui .src.p,.ui .src.r,.ui .src.k,.ui .src.j{background:var(--chip);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);border-radius:50%}
+.ui .fr .f.hero,.ui .sum .meter i,.ui .pbar i{background:linear-gradient(180deg,#3b3b40,#000)}
+.ui.dk .fr .f.hero,.ui.dk .sum .meter i,.ui.dk .pbar i{background:linear-gradient(#fff,#c4c4ca)}
+.ui .inv .f.hero,.ui .inv .meter i{background:linear-gradient(90deg,#fff,#b9b9c0)}
+.ui.dk .inv .f.hero,.ui.dk .inv .meter i{background:linear-gradient(90deg,#0b0b0d,#4a4a50)}
+.ui .sum .meter i+i{background:var(--od);opacity:.85}
+.ui .tgl{background:linear-gradient(#34343a,#0c0c0f)}.ui.dk .tgl{background:linear-gradient(#fff,#d0d0d6)}.ui.dk .tgl:after{background:linear-gradient(#2a2a2e,#000)}
+.ui .tgl.off{background:linear-gradient(#c9ced9,#dfe3ec)}.ui.dk .tgl.off{background:linear-gradient(#ffffff26,#ffffff14)}.ui.dk .tgl.off:after{background:linear-gradient(#fff,#e9ecf2)}
+.ui mark{background:color-mix(in srgb,var(--ink) 11%,transparent)}
+.fr{grid-template-columns:7em 1fr 5.5em}.fr span,.fr b,.fr small{white-space:nowrap}
+.sc .fr{grid-template-columns:6.4em 1fr 3.8em;font-size:.82em}
+.pill,.cp,.b{flex:none}
+.kpi strong,.kc strong{white-space:nowrap}
+/* dashboard blocks */
+.kh{display:flex;align-items:center;gap:.5em;font-weight:500;font-size:.95em}
+.kh .mut{font-weight:400;color:var(--mut);font-size:.82em;margin-left:.4em;white-space:nowrap}
+.info{width:1.5em;height:1.5em;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;opacity:.5;font-style:normal;display:inline-grid;place-items:center;font-size:.66em;line-height:1;flex:none}
+.mt{font-size:.82em;color:var(--mut)}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:1em}
+.kc{position:relative;padding:1.25em 1.3em 1.1em;display:flex;flex-direction:column;gap:.5em;min-height:13em}
+.kc strong{font-size:2.6em;font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-top:.15em}
+.kc strong sup{font-size:.45em;top:.35em}
+.kc .gl2{position:absolute;right:1.3em;top:4.4em;height:2.6em;width:4.6em}
+.kc hr{border:0;border-top:1px solid var(--line);margin:auto 0 0}
+.kc .see{font-size:.85em;font-weight:500}
+.ui .kc.t3{background:var(--g1)}.ui .kc.t4{background:var(--g2)}
+.ui:not(.dk) .kc.t3,.ui:not(.dk) .kc.t4{--mut:#3b404c}
+.b.ch:before{display:none}
+.r2{display:grid;grid-template-columns:.9fr 1.7fr;gap:1em}
+.r3{display:grid;grid-template-columns:1.55fr 1fr;gap:1em}
+.gg{display:flex;flex-direction:column;gap:.4em}
+.gw{position:relative;margin:.2em auto 0;width:100%;max-width:18em}
+.gw svg{width:100%;height:auto}
+.gv{position:absolute;left:0;right:0;top:44%;text-align:center}
+.gv strong{font-size:3.4em;font-weight:500;letter-spacing:-.04em;line-height:1;margin-right:.15em}
+.gv .b{vertical-align:middle}.gv .mt{margin-top:.3em}
+.gf{font-weight:500;font-size:.95em;margin-top:auto}
+.gs1{stop-color:#6e6e74}.gs2{stop-color:#fff}.gs3{stop-color:#c4c4cb}
+.dk .gs1{stop-color:#3a3a3e}.dk .gs2{stop-color:#0b0b0d}.dk .gs3{stop-color:#7a7a80}
+.plot{display:grid;grid-template-columns:2em 1fr;gap:.6em;margin-top:1.1em}
+.yl{display:flex;flex-direction:column;justify-content:space-between;height:12em;font-size:.78em;color:var(--mut);text-align:right}
+.bars{position:relative;display:flex;align-items:flex-end;gap:.7em;height:12em;border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 6em}
+.bars i{flex:1;height:var(--v);border-radius:99px;position:relative;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 26%,transparent) 0 1px,transparent 1px 4px),color-mix(in srgb,var(--ink) 6%,transparent)}
+.bars i.hl{background:linear-gradient(180deg,#3a3a3e,#000);box-shadow:0 .6em 1.2em -.4em #0007}
+.ui.dk .bars i.hl{background:linear-gradient(#fff,#c4c4ca)}
+.avg{position:absolute;left:0;right:0;bottom:35.7%;border-top:1px dashed var(--mut)}
+.al{position:absolute;left:.4em;bottom:37.5%;font-size:.75em;color:var(--mut);font-style:normal}
+.tip{position:absolute;right:calc(100% + .7em);top:0;width:14em;padding:.85em 1em;border-radius:1em;background:var(--hero);color:var(--herofg);font-size:.8em;display:grid;gap:.35em;z-index:3;box-shadow:0 1em 2em -.6em #0008;font-style:normal}
+.tip span{display:flex;justify-content:space-between;gap:1em;white-space:nowrap;opacity:.8}.tip span:first-child{opacity:1;font-weight:500}
+.tip span:last-child{color:#2f9e5f;opacity:1}.ui:not(.dk) .tip span:last-child{color:#5fe0a0}
+.xl{display:flex;justify-content:space-between;margin:.6em 0 0 2.6em;font-size:.78em;color:var(--mut)}
+.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em;align-items:stretch;margin-top:1em}
+.sg{border-radius:1.2em;padding:1em 1.1em;display:flex;flex-direction:column;justify-content:space-between;gap:1.2em;min-height:7.6em;white-space:nowrap;min-width:0}
+.sg small{font-size:.8em;color:var(--mut)}.sg b{font-size:2em;font-weight:300;letter-spacing:-.03em;line-height:1;display:block}
+.sg em{font-style:normal;font-size:.78em;color:var(--mut);display:block;margin-top:.45em}
+.sg.s1{background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.sg.s2{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.sg.s3{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sg em{white-space:nowrap}.sg em .xl{display:inline;width:auto;height:auto}.sg.s4 em{font-size:.66em;letter-spacing:-.01em;margin-top:.55em}.sg.s4{background:var(--hero)}.sg.s4,.sg.s4 b,.sg.s4 small,.sg.s4 em{color:var(--herofg)}.sg.s4 small,.sg.s4 em{opacity:.65}
+.dn{display:flex;gap:1.6em;margin-top:.9em;font-size:.82em;color:var(--mut);flex-wrap:wrap}.dn span{white-space:nowrap}
+#dash .win,#dash .win:hover{transform:none}
+@media (hover:hover){#dash .win:hover{transform:none}}
+
+/* light/dark switch: circular reveal from the toggle (View Transitions), plain fade elsewhere */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+.ui .card,.ui .item,.ui .lc,.ui .sg,.ui .pn2,.ui .sb,.ui .pill{transition:background-color .35s,color .35s,border-color .35s}
+
+/* motion (subtle, optional) */
+@media (hover:hover){.win:hover{transform:translateY(-4px)}.t:hover{transform:translateY(-3px)}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sec .page>h1,.sec .page>h2,.sec .page>.sub{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* responsive */
+@media (max-width:860px){
+ .notes,.notes.two,.sc3,.cov,.pair{grid-template-columns:1fr}
+ .bento{grid-template-columns:1fr}.c2,.c3,.c4{grid-column:auto}
+ .cov .ph{order:-1}.cov .phw{order:-1}
+}
+@media (max-width:900px){.nav nav a:not(.btn){display:none}}
+@media (max-width:640px){.nav{padding-left:16px}}
+
+/* ---------- print: A4 landscape ---------- */
+@page{size:A4 landscape;margin:8mm}
+@media print{
+ body{background:#f4f4f6}
+ .nav{display:none}
+ .sec{break-before:page;break-inside:avoid}
+ #cover{break-before:auto}
+ .page{padding:2mm 0 0;max-width:none}
+ h1{font-size:46px}h2{font-size:32px}
+ .sub{margin-top:8px;font-size:14px}
+ .chip{margin-bottom:12px}
+ .stage,.row2,.pair{margin-top:14px}
+ .win{width:172mm;margin-inline:auto;box-shadow:0 0 0 1px #0000001a,0 10px 30px -12px #0000004d}
+ .pair{display:block}.pair .win{width:172mm;margin-inline:auto;break-inside:avoid}.pair .win+.win{break-before:page;margin-top:0}
+ .ph{width:200px}
+ .cap{margin-top:12px}.notes{margin-top:14px;gap:20px;font-size:12px}.notes p{padding-top:8px}
+ .win,.ph,.notes,.bento,.flow,.sc3,.cov{break-inside:avoid}
+ .cov,.bento,.sc3,.flow,.row2{margin-top:16px}
+ .flow svg{min-width:0}
+ .band{background:#0b0b0d}
+ .t,.gl{padding:18px}.gl{min-height:0}
+ .end{padding:10px}
+ .sec .page>h1,.sec .page>h2,.sec .page>.sub{animation:none}
+ /* PDF: solid equivalents, no blur, no tilt, no grain */
+ .ui{--glass:none}
+ .ui *,.ui{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .ui::after{display:none}
+ .ui .card:not(.inv),.ui .item:not(.inv),.ui .lc:not(.inv),.ui .pn,.ui .search{background:#fff}
+ .ui.dk .card:not(.inv),.ui.dk .item:not(.inv),.ui.dk .lc:not(.inv),.ui.dk .pn,.ui.dk .search{background:#1a1a1d}
+ .ui{background:#e6e6e9}.ui.dk{background:#0b0b0d}
+ .cov .ph,#dash .win{transform:none}
+ .cov .phw:after,#dash .stage:after{display:none}
+ .win:hover,.t:hover{transform:none}
+}
+/* contrast pass: badge text mixed toward ink; swapped cards use herofg-based badges; funnel labels darker */
+.b{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.ui .inv .b,.ui.dk .inv .b{filter:none;background:color-mix(in srgb,var(--c) 26%,transparent);color:color-mix(in srgb,var(--c) 40%,var(--herofg))}
+.sg small,.sg em{color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.sg.s4 small,.sg.s4 em{opacity:.85}
+</style>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg class="sym" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-us" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="i-pe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="currentColor"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 18z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 22 21H2z"/><path d="M12 10v5M12 18v.1"/></symbol>
+</defs>
+</svg>
+
+<!-- Floating glass pill header: logo left, menu right -->
+<header class="nav">
+  <a class="logo" href="#cover"><i></i>Sales Pilot</a>
+  <nav>
+    <a href="#dash">Screens</a><a href="#flow">Flow</a><a href="#features">Version 1</a>
+    <button type="button" id="mode" class="btn" aria-label="Switch every mockup between light and dark"><i></i>Light / Dark</button>
+  </nav>
+</header>
+
+<!-- ============ 1. COVER ============ -->
+<section class="sec" id="cover"><div class="page">
+  <div class="chip"><i></i>Visual demo · Sample data · Mon 22 Dec 2026</div>
+  <h1>Meet Sales <em>Pilot</em></h1>
+  <p class="sub">One simple place for every enquiry and every follow-up. A visual demo and scope document for small businesses.</p>
+  <div class="cov">
+    <div class="c1"><b>The problem</b>Enquiries arrive on WhatsApp, Instagram and phone calls, then scroll out of sight. Follow-ups depend on memory, so some customers hear back late, or never. Sales Pilot gives a small business one calm place to see every enquiry, know who to message today, and turn more conversations into paying customers.</div>
+    <div class="phw"><div class="ph"><div class="sc ui"><span class="isl"></span>
+      <div class="st"><span>9:41</span><span>●●●</span></div>
+      <div class="pad">
+        <div><h3>Good morning, Amaka</h3><div class="sm">Mon 22 Dec · December</div></div>
+        <div class="k2">
+          <div class="card kc inv"><div class="kh"><b class="ci"><svg class="ic" viewBox="0 0 24 24"><use href="#i-us"/></svg></b>Enquiries</div><strong>20</strong><span><span class="b w ch">↑ 14%</span></span></div>
+          <div class="card kc t2"><div class="kh"><b class="ci"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg></b>Due today</div><strong>6</strong><span><span class="b o">+ 4 overdue</span></span></div>
+          <div class="card kc t3"><div class="kh"><b class="ci"><svg class="ic" viewBox="0 0 24 24"><use href="#i-snow"/></svg></b>Going cold</div><strong>3</strong><span><span class="b g">7+ days</span></span></div>
+          <div class="card kc t4"><div class="kh"><b class="ci"><svg class="ic" viewBox="0 0 24 24"><use href="#i-star"/></svg></b>Won</div><strong><sup>₦</sup>409,000</strong><span><span class="b w ch">4 deals</span></span></div>
+        </div>
+        <div class="card inv gg"><div class="gw"><svg viewBox="0 0 220 172" aria-hidden="true"><defs><linearGradient id="sv3" x1="0" y1="1" x2="1" y2="0"><stop class="gs1" offset="0"/><stop class="gs2" offset=".5"/><stop class="gs3" offset="1"/></linearGradient></defs><path d="M26.86 158A96 96 0 1 1 193.14 158" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="7" stroke-dasharray="1.6 6.777"/><path d="M42.45 149A78 78 0 1 1 177.55 149" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="12" stroke-linecap="round"/><path d="M42.45 149A78 78 0 0 1 165.73 55.42" fill="none" stroke="url(#sv3)" stroke-width="12" stroke-linecap="round"/><circle cx="165.73" cy="55.42" r="8" style="fill:var(--herofg);stroke:var(--hero)" stroke-width="4"/></svg><div class="gv"><strong>69</strong></div></div><div class="gt"><div class="kh">Follow-up score</div><span><span class="b w ch">+4</span></span><div class="mt">of 100 points</div><div class="mt">Ahead of last week</div></div></div>
+        <div class="card"><div class="stp"><div class="sg s1"><small>New</small><div><b>20</b><em>100%</em></div></div><div class="sg s2"><small>Contacted</small><div><b>16</b><em>80%</em></div></div><div class="sg s3"><small>Replied</small><div><b>11</b><em>55%</em></div></div><div class="sg s4"><small>Won / Lost</small><div><b>4 / 2</b><em>20% won<span class="xl"> · 10% lost</span></em></div></div></div></div>
+      </div>
+      <div class="fab"><svg class="ic" style="width:1.6em;height:1.6em"><use href="#i-plus"/></svg></div>
+      <div class="tab"><span class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Home</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>More</span></div>
+    </div></div></div>
+    <div class="rt">
+      <div class="c2"><b>Who it is for</b>Small businesses in Africa first, led by Nigeria and priced in Naira, with no dedicated sales team. Retailers, service providers and online vendors.<div class="chips"><span class="cp">Clothing</span><span class="cp">Skincare</span><span class="cp">Logistics</span><span class="cp">Catering</span></div></div>
+      <div class="c3"><b>Working title</b>“Sales Pilot” is a working title. The final name and branding are confirmed before development starts.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 2. SCREENS ============ -->
+<!-- 1 Dashboard light (full) -->
+<section class="sec" id="dash"><div class="page">
+  <div class="chip"><i></i>app.salespilot.example</div>
+  <h2>Your whole day, in <em>one</em> glance</h2>
+  <p class="sub">Numbers, drop-off and next actions on a single screen.</p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">app.salespilot.example/dashboard</span><span class="sd">Sample data</span></div>
+  <div class="ui">
+    <aside class="sb"><div class="ws"><b class="av" style="--h:220">A</b><div><div class="nm">Amaka's Workspace</div><div class="sm">Sample data</div></div></div><h6>Overview</h6><a class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Dashboard</a><h6>Enquiries</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline<small>20</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today<small>10</small></a><h6>Messages</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates<small>8</small></a><h6>System</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>Settings</a><div class="foot">Nothing is sent to customers. You copy and send it yourself on WhatsApp.</div></aside>
+    <main class="mn">
+      <div class="hdr"><div class="brand"><b class="mk"></b><div><div class="nm">Amaka's Workspace</div><div class="sm">Fashion &amp; skincare, Lagos</div></div></div><nav class="pn2"><span>Dashboard</span><span>Pipeline<small>20</small></span><span>Due Today<small>10</small></span><span>Templates</span><span>More ▾</span></nav><div class="avs"><span class="bell"></span><b class="av" style="--h:220">AM</b></div></div>
+      <div class="top"><div><h3>Good morning, Amaka</h3><p>Mon 22 Dec 2026 · December to date</p></div><div class="sp"><span class="seg"><span>This week</span><span class="on">This month</span><span>All time</span></span><span class="pill w s">Import CSV</span><span class="pill w s">Copy a template</span><span class="pill w s">View Due Today</span><span class="pill"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</span></div></div>
+      <div class="k4">
+        <div class="card kc inv"><div class="kh">Total enquiries<i class="info">i</i></div><strong>20</strong><span><span class="b w ch">↑ 14%</span></span><svg class="gl2" viewBox="0 0 46 32" aria-hidden="true"><rect x="0" y="14" width="12" height="18" rx="6" fill="currentColor" opacity=".4"/><rect x="17" y="7" width="12" height="25" rx="6" fill="currentColor" opacity=".4"/><rect x="34" y="0" width="12" height="32" rx="6" fill="currentColor"/></svg><div class="mt">vs last month</div><hr><div class="see">See pipeline</div></div>
+        <div class="card kc t2"><div class="kh">Due today<i class="info">i</i></div><strong>6</strong><span><span class="b o">+ 4 overdue</span></span><svg class="gl2" viewBox="0 0 92 36" aria-hidden="true"><path d="M2 31C14 25 22 21 32 25S50 10 60 18 78 8 90 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="90" cy="5" r="3" fill="currentColor"/></svg><div class="mt">Mon 22 Dec</div><hr><div class="see">See Due Today</div></div>
+        <div class="card kc t3"><div class="kh">Going cold<i class="info">i</i></div><strong>3</strong><span><span class="b g">7+ days quiet</span></span><svg class="gl2" viewBox="0 0 40 40" aria-hidden="true" style="width:3.4em;height:3.4em;top:4em"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="21.1 100" transform="rotate(-90 20 20)"/><text x="20" y="23" text-anchor="middle" font-size="9" font-weight="500" fill="currentColor">21%</text></svg><div class="mt">of 14 open leads</div><hr><div class="see">See pipeline</div></div>
+        <div class="card kc t4"><div class="kh">Won this month<i class="info">i</i></div><strong><sup>₦</sup>409,000</strong><span><span class="b w ch">4 deals</span></span><svg class="gl2" viewBox="0 0 50 28" aria-hidden="true" style="top:5em;width:4em"><g fill="currentColor"><rect x="0" y="14" width="4" height="14" rx="2" opacity=".3"/><rect x="7" y="9" width="4" height="19" rx="2" opacity=".3"/><rect x="14" y="16" width="4" height="12" rx="2" opacity=".3"/><rect x="21" y="6" width="4" height="22" rx="2" opacity=".3"/><rect x="28" y="12" width="4" height="16" rx="2" opacity=".3"/><rect x="35" y="0" width="4" height="28" rx="2"/><rect x="42" y="10" width="4" height="18" rx="2" opacity=".3"/></g></svg><div class="mt">Average ₦102,250 a deal</div><hr><div class="see">See Won deals</div></div>
+      </div>
+      <div class="r2">
+        <div class="card inv gg"><div class="kh">Follow-up score<i class="info">i</i></div>
+          <div class="gw"><svg viewBox="0 0 220 172" aria-hidden="true"><defs><linearGradient id="sv" x1="0" y1="1" x2="1" y2="0"><stop class="gs1" offset="0"/><stop class="gs2" offset=".5"/><stop class="gs3" offset="1"/></linearGradient></defs>
+            <path d="M26.86 158A96 96 0 1 1 193.14 158" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="7" stroke-dasharray="1.6 6.777"/>
+            <path d="M26.86 158A96 96 0 1 1 193.14 158" fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="13" stroke-dasharray="1.6 40.285"/>
+            <path d="M42.45 149A78 78 0 1 1 177.55 149" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="12" stroke-linecap="round"/>
+            <path d="M42.45 149A78 78 0 0 1 165.73 55.42" fill="none" stroke="url(#sv)" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="165.73" cy="55.42" r="8" style="fill:var(--herofg);stroke:var(--hero)" stroke-width="4"/></svg>
+            <div class="gv"><strong>69</strong><span class="b w ch">+4</span><div class="mt">of 100 points</div></div></div>
+          <div class="gf">Ahead of last week</div></div>
+        <div class="card"><div class="kh">New enquiries per day<i class="info">i</i><span class="mut">Last 14 days · 20 enquiries · sample data</span><span class="seg" style="margin-left:auto"><span class="on">Enquiries</span><span>Won</span></span></div>
+          <div class="plot"><div class="yl"><span>4</span><span>2</span><span>0</span></div>
+            <div class="bars"><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i class="hl" style="--v:100%"><em class="tip"><span>Mon 22 Dec</span><span>New enquiries<b>4</b></span><span>Due today<b>6</b></span><span>Won this month<b>₦409,000</b></span></em></i><b class="avg"></b><em class="al">avg 1.4 a day</em></div></div>
+          <div class="xl"><span>Tue 9</span><span>Fri 12</span><span>Mon 15</span><span>Thu 18</span><span>Mon 22</span></div></div>
+      </div>
+      <div class="r3">
+        <div class="card"><div class="kh">Where enquiries drop off<i class="info">i</i><span class="mut">December · sample data</span></div>
+          <div class="stp"><div class="sg s1"><small>New</small><div><b>20</b><em>100%</em></div></div><div class="sg s2"><small>Contacted</small><div><b>16</b><em>80%</em></div></div><div class="sg s3"><small>Replied</small><div><b>11</b><em>55%</em></div></div><div class="sg s4"><small>Won / Lost</small><div><b>4 / 2</b><em>20% won<span class="xl"> · 10% lost</span></em></div></div></div>
+          <div class="dn"><span>4 not contacted yet</span><span>5 did not reply</span><span>5 still open</span></div></div>
+        <div class="card att"><div class="kh" style="margin-bottom:.8em">Needs attention<i class="info">i</i><span class="mut" style="margin-left:auto">See all in Due Today</span></div>
+          <div class="row"><b class="av" style="--h:340">KA</b><div class="fl"><div class="nm">Kehinde Alabi</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 5d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+          <div class="row"><b class="av" style="--h:30">EN</b><div class="fl"><div class="nm">Emeka Nwosu</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 3d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+          <div class="row"><b class="av" style="--h:160">SO</b><div class="fl"><div class="nm">Seyi Ogunleye</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 2d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+        </div>
+      </div>
+    </main>
+  </div></div></div>
+  <div class="cap"><b>Overview Dashboard</b><span>1 / 5</span></div>
+  <div class="notes"><p><b>Four numbers that matter</b>Enquiries, due today, going cold and money won in Naira.</p><p><b>See where customers drop off</b>New, Contacted, Replied, then Won or Lost.</p><p><b>One tap to act</b>Add, import, follow up or copy a message.</p></div>
+</div></section>
+
+<!-- 1 Dashboard: light + dark pair -->
+<section class="sec" id="dark"><div class="page">
+  <h2>Light. <em>Dark.</em></h2>
+  <p class="sub">The same screen in frosted black glass. Black cards turn white, white turn black.</p>
+  <div class="pair">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">app.salespilot.example/dashboard · Light</span><span class="sd">Sample data</span></div>
+    <div class="ui">
+      <aside class="sb"><div class="ws"><b class="av" style="--h:220">A</b><div><div class="nm">Amaka's Workspace</div></div></div><a class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Dashboard</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline<small>20</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today<small>10</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates<small>8</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>Settings</a></aside>
+      <main class="mn">
+        <div class="hdr"><div class="brand"><b class="mk"></b><div><div class="nm">Amaka's Workspace</div><div class="sm">Fashion &amp; skincare, Lagos</div></div></div><nav class="pn2"><span>Dashboard</span><span>Pipeline<small>20</small></span><span>Due Today<small>10</small></span><span>Templates</span><span>More ▾</span></nav><div class="avs"><span class="bell"></span><b class="av" style="--h:220">AM</b></div></div>
+        <div class="top"><div><h3>Good morning, Amaka</h3><p>Mon 22 Dec 2026 · December to date</p></div><div class="sp"><span class="seg"><span>This week</span><span class="on">This month</span><span>All time</span></span><span class="pill w s">Import CSV</span><span class="pill w s">Copy a template</span><span class="pill w s">View Due Today</span><span class="pill"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</span></div></div>
+        <div class="k4">
+          <div class="card kc inv"><div class="kh">Total enquiries<i class="info">i</i></div><strong>20</strong><span><span class="b w ch">↑ 14%</span></span><svg class="gl2" viewBox="0 0 46 32" aria-hidden="true"><rect x="0" y="14" width="12" height="18" rx="6" fill="currentColor" opacity=".4"/><rect x="17" y="7" width="12" height="25" rx="6" fill="currentColor" opacity=".4"/><rect x="34" y="0" width="12" height="32" rx="6" fill="currentColor"/></svg><div class="mt">vs last month</div><hr><div class="see">See pipeline</div></div>
+          <div class="card kc t2"><div class="kh">Due today<i class="info">i</i></div><strong>6</strong><span><span class="b o">+ 4 overdue</span></span><svg class="gl2" viewBox="0 0 92 36" aria-hidden="true"><path d="M2 31C14 25 22 21 32 25S50 10 60 18 78 8 90 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="90" cy="5" r="3" fill="currentColor"/></svg><div class="mt">Mon 22 Dec</div><hr><div class="see">See Due Today</div></div>
+          <div class="card kc t3"><div class="kh">Going cold<i class="info">i</i></div><strong>3</strong><span><span class="b g">7+ days quiet</span></span><svg class="gl2" viewBox="0 0 40 40" aria-hidden="true" style="width:3.4em;height:3.4em;top:4em"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="21.1 100" transform="rotate(-90 20 20)"/><text x="20" y="23" text-anchor="middle" font-size="9" font-weight="500" fill="currentColor">21%</text></svg><div class="mt">of 14 open leads</div><hr><div class="see">See pipeline</div></div>
+          <div class="card kc t4"><div class="kh">Won this month<i class="info">i</i></div><strong><sup>₦</sup>409,000</strong><span><span class="b w ch">4 deals</span></span><svg class="gl2" viewBox="0 0 50 28" aria-hidden="true" style="top:5em;width:4em"><g fill="currentColor"><rect x="0" y="14" width="4" height="14" rx="2" opacity=".3"/><rect x="7" y="9" width="4" height="19" rx="2" opacity=".3"/><rect x="14" y="16" width="4" height="12" rx="2" opacity=".3"/><rect x="21" y="6" width="4" height="22" rx="2" opacity=".3"/><rect x="28" y="12" width="4" height="16" rx="2" opacity=".3"/><rect x="35" y="0" width="4" height="28" rx="2"/><rect x="42" y="10" width="4" height="18" rx="2" opacity=".3"/></g></svg><div class="mt">Average ₦102,250 a deal</div><hr><div class="see">See Won deals</div></div>
+        </div>
+        <div class="r2">
+          <div class="card inv gg"><div class="kh">Follow-up score<i class="info">i</i></div>
+            <div class="gw"><svg viewBox="0 0 220 172" aria-hidden="true"><defs><linearGradient id="sv1" x1="0" y1="1" x2="1" y2="0"><stop class="gs1" offset="0"/><stop class="gs2" offset=".5"/><stop class="gs3" offset="1"/></linearGradient></defs>
+              <path d="M26.86 158A96 96 0 1 1 193.14 158" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="7" stroke-dasharray="1.6 6.777"/>
+              <path d="M26.86 158A96 96 0 1 1 193.14 158" fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="13" stroke-dasharray="1.6 40.285"/>
+              <path d="M42.45 149A78 78 0 1 1 177.55 149" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="12" stroke-linecap="round"/>
+              <path d="M42.45 149A78 78 0 0 1 165.73 55.42" fill="none" stroke="url(#sv1)" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="165.73" cy="55.42" r="8" style="fill:var(--herofg);stroke:var(--hero)" stroke-width="4"/></svg>
+              <div class="gv"><strong>69</strong><span class="b w ch">+4</span><div class="mt">of 100 points</div></div></div>
+            <div class="gf">Ahead of last week</div></div>
+          <div class="card"><div class="kh">New enquiries per day<i class="info">i</i><span class="mut">Last 14 days · 20 enquiries · sample data</span><span class="seg" style="margin-left:auto"><span class="on">Enquiries</span><span>Won</span></span></div>
+            <div class="plot"><div class="yl"><span>4</span><span>2</span><span>0</span></div>
+              <div class="bars"><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i class="hl" style="--v:100%"><em class="tip"><span>Mon 22 Dec</span><span>New enquiries<b>4</b></span><span>Due today<b>6</b></span><span>Won this month<b>₦409,000</b></span></em></i><b class="avg"></b><em class="al">avg 1.4 a day</em></div></div>
+            <div class="xl"><span>Tue 9</span><span>Fri 12</span><span>Mon 15</span><span>Thu 18</span><span>Mon 22</span></div></div>
+        </div>
+        <div class="r3">
+          <div class="card"><div class="kh">Where enquiries drop off<i class="info">i</i><span class="mut">December · sample data</span></div>
+            <div class="stp"><div class="sg s1"><small>New</small><div><b>20</b><em>100%</em></div></div><div class="sg s2"><small>Contacted</small><div><b>16</b><em>80%</em></div></div><div class="sg s3"><small>Replied</small><div><b>11</b><em>55%</em></div></div><div class="sg s4"><small>Won / Lost</small><div><b>4 / 2</b><em>20% won<span class="xl"> · 10% lost</span></em></div></div></div>
+            <div class="dn"><span>4 not contacted yet</span><span>5 did not reply</span><span>5 still open</span></div></div>
+          <div class="card att"><div class="kh" style="margin-bottom:.8em">Needs attention<i class="info">i</i><span class="mut" style="margin-left:auto">See all in Due Today</span></div>
+            <div class="row"><b class="av" style="--h:340">KA</b><div class="fl"><div class="nm">Kehinde Alabi</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 5d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+            <div class="row"><b class="av" style="--h:30">EN</b><div class="fl"><div class="nm">Emeka Nwosu</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 3d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+            <div class="row"><b class="av" style="--h:160">SO</b><div class="fl"><div class="nm">Seyi Ogunleye</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 2d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+          </div>
+        </div>
+      </main>
+    </div></div>
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">app.salespilot.example/dashboard · Dark</span><span class="sd">Sample data</span></div>
+    <div class="ui dk">
+      <aside class="sb"><div class="ws"><b class="av" style="--h:220">A</b><div><div class="nm">Amaka's Workspace</div></div></div><a class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Dashboard</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline<small>20</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today<small>10</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates<small>8</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>Settings</a></aside>
+      <main class="mn">
+        <div class="hdr"><div class="brand"><b class="mk"></b><div><div class="nm">Amaka's Workspace</div><div class="sm">Fashion &amp; skincare, Lagos</div></div></div><nav class="pn2"><span>Dashboard</span><span>Pipeline<small>20</small></span><span>Due Today<small>10</small></span><span>Templates</span><span>More ▾</span></nav><div class="avs"><span class="bell"></span><b class="av" style="--h:220">AM</b></div></div>
+        <div class="top"><div><h3>Good morning, Amaka</h3><p>Mon 22 Dec 2026 · December to date</p></div><div class="sp"><span class="seg"><span>This week</span><span class="on">This month</span><span>All time</span></span><span class="pill w s">Import CSV</span><span class="pill w s">Copy a template</span><span class="pill w s">View Due Today</span><span class="pill"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</span></div></div>
+        <div class="k4">
+          <div class="card kc inv"><div class="kh">Total enquiries<i class="info">i</i></div><strong>20</strong><span><span class="b w ch">↑ 14%</span></span><svg class="gl2" viewBox="0 0 46 32" aria-hidden="true"><rect x="0" y="14" width="12" height="18" rx="6" fill="currentColor" opacity=".4"/><rect x="17" y="7" width="12" height="25" rx="6" fill="currentColor" opacity=".4"/><rect x="34" y="0" width="12" height="32" rx="6" fill="currentColor"/></svg><div class="mt">vs last month</div><hr><div class="see">See pipeline</div></div>
+          <div class="card kc t2"><div class="kh">Due today<i class="info">i</i></div><strong>6</strong><span><span class="b o">+ 4 overdue</span></span><svg class="gl2" viewBox="0 0 92 36" aria-hidden="true"><path d="M2 31C14 25 22 21 32 25S50 10 60 18 78 8 90 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="90" cy="5" r="3" fill="currentColor"/></svg><div class="mt">Mon 22 Dec</div><hr><div class="see">See Due Today</div></div>
+          <div class="card kc t3"><div class="kh">Going cold<i class="info">i</i></div><strong>3</strong><span><span class="b g">7+ days quiet</span></span><svg class="gl2" viewBox="0 0 40 40" aria-hidden="true" style="width:3.4em;height:3.4em;top:4em"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="21.1 100" transform="rotate(-90 20 20)"/><text x="20" y="23" text-anchor="middle" font-size="9" font-weight="500" fill="currentColor">21%</text></svg><div class="mt">of 14 open leads</div><hr><div class="see">See pipeline</div></div>
+          <div class="card kc t4"><div class="kh">Won this month<i class="info">i</i></div><strong><sup>₦</sup>409,000</strong><span><span class="b w ch">4 deals</span></span><svg class="gl2" viewBox="0 0 50 28" aria-hidden="true" style="top:5em;width:4em"><g fill="currentColor"><rect x="0" y="14" width="4" height="14" rx="2" opacity=".3"/><rect x="7" y="9" width="4" height="19" rx="2" opacity=".3"/><rect x="14" y="16" width="4" height="12" rx="2" opacity=".3"/><rect x="21" y="6" width="4" height="22" rx="2" opacity=".3"/><rect x="28" y="12" width="4" height="16" rx="2" opacity=".3"/><rect x="35" y="0" width="4" height="28" rx="2"/><rect x="42" y="10" width="4" height="18" rx="2" opacity=".3"/></g></svg><div class="mt">Average ₦102,250 a deal</div><hr><div class="see">See Won deals</div></div>
+        </div>
+        <div class="r2">
+          <div class="card inv gg"><div class="kh">Follow-up score<i class="info">i</i></div>
+            <div class="gw"><svg viewBox="0 0 220 172" aria-hidden="true"><defs><linearGradient id="sv2" x1="0" y1="1" x2="1" y2="0"><stop class="gs1" offset="0"/><stop class="gs2" offset=".5"/><stop class="gs3" offset="1"/></linearGradient></defs>
+              <path d="M26.86 158A96 96 0 1 1 193.14 158" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="7" stroke-dasharray="1.6 6.777"/>
+              <path d="M26.86 158A96 96 0 1 1 193.14 158" fill="none" stroke="currentColor" stroke-opacity=".8" stroke-width="13" stroke-dasharray="1.6 40.285"/>
+              <path d="M42.45 149A78 78 0 1 1 177.55 149" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width="12" stroke-linecap="round"/>
+              <path d="M42.45 149A78 78 0 0 1 165.73 55.42" fill="none" stroke="url(#sv2)" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="165.73" cy="55.42" r="8" style="fill:var(--herofg);stroke:var(--hero)" stroke-width="4"/></svg>
+              <div class="gv"><strong>69</strong><span class="b w ch">+4</span><div class="mt">of 100 points</div></div></div>
+            <div class="gf">Ahead of last week</div></div>
+          <div class="card"><div class="kh">New enquiries per day<i class="info">i</i><span class="mut">Last 14 days · 20 enquiries · sample data</span><span class="seg" style="margin-left:auto"><span class="on">Enquiries</span><span>Won</span></span></div>
+            <div class="plot"><div class="yl"><span>4</span><span>2</span><span>0</span></div>
+              <div class="bars"><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:50%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i style="--v:25%"></i><i class="hl" style="--v:100%"><em class="tip"><span>Mon 22 Dec</span><span>New enquiries<b>4</b></span><span>Due today<b>6</b></span><span>Won this month<b>₦409,000</b></span></em></i><b class="avg"></b><em class="al">avg 1.4 a day</em></div></div>
+            <div class="xl"><span>Tue 9</span><span>Fri 12</span><span>Mon 15</span><span>Thu 18</span><span>Mon 22</span></div></div>
+        </div>
+        <div class="r3">
+          <div class="card"><div class="kh">Where enquiries drop off<i class="info">i</i><span class="mut">December · sample data</span></div>
+            <div class="stp"><div class="sg s1"><small>New</small><div><b>20</b><em>100%</em></div></div><div class="sg s2"><small>Contacted</small><div><b>16</b><em>80%</em></div></div><div class="sg s3"><small>Replied</small><div><b>11</b><em>55%</em></div></div><div class="sg s4"><small>Won / Lost</small><div><b>4 / 2</b><em>20% won<span class="xl"> · 10% lost</span></em></div></div></div>
+            <div class="dn"><span>4 not contacted yet</span><span>5 did not reply</span><span>5 still open</span></div></div>
+          <div class="card att"><div class="kh" style="margin-bottom:.8em">Needs attention<i class="info">i</i><span class="mut" style="margin-left:auto">See all in Due Today</span></div>
+            <div class="row"><b class="av" style="--h:340">KA</b><div class="fl"><div class="nm">Kehinde Alabi</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 5d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+            <div class="row"><b class="av" style="--h:30">EN</b><div class="fl"><div class="nm">Emeka Nwosu</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 3d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+            <div class="row"><b class="av" style="--h:160">SO</b><div class="fl"><div class="nm">Seyi Ogunleye</div><div class="chips" style="margin-top:.3em"><span class="b o">Overdue 2d</span><span class="b g">Going Cold</span></div></div><span class="pill s">Follow up</span></div>
+          </div>
+        </div>
+      </main>
+    </div></div>
+  </div>
+  <div class="cap"><b>Overview Dashboard, light and dark</b><span>1 / 5</span></div>
+  <div class="notes two"><p><b>Light or dark, your choice</b>Switch any time in Settings, or follow your phone.</p><p><b>Same layout, same numbers</b>Nothing to relearn when you switch.</p></div>
+</div></section>
+
+<!-- 2 Capture (dark) -->
+<section class="sec" id="capture"><div class="page">
+  <h2>Every enquiry, <em>one</em> place</h2>
+  <p class="sub">Add it in seconds, straight from the chat.</p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">app.salespilot.example/add-enquiry</span><span class="sd">Sample data</span></div>
+  <div class="ui dk">
+    <aside class="sb"><div class="ws"><b class="av" style="--h:220">A</b><div><div class="nm">Amaka's Workspace</div><div class="sm">Sample data</div></div></div><h6>Overview</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Dashboard</a><h6>Enquiries</h6><a class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline<small>20</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today<small>10</small></a><h6>Messages</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates<small>8</small></a><h6>System</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>Settings</a><div class="foot">Nothing is sent to customers. You copy and send it yourself on WhatsApp.</div></aside>
+    <main class="mn">
+      <div class="hdr"><div class="brand"><b class="mk"></b><div><div class="nm">Amaka's Workspace</div><div class="sm">Fashion &amp; skincare, Lagos</div></div></div><nav class="pn2"><span>Dashboard</span><span>Pipeline<small>20</small></span><span>Due Today<small>10</small></span><span>Templates</span><span>More ▾</span></nav><div class="avs"><span class="bell"></span><b class="av" style="--h:220">AM</b></div></div>
+      <div class="top"><div><h3>Add enquiry</h3><p>Name and number are all you need. The rest can wait.</p></div><div class="sp"><span class="seg"><span class="on">Add enquiry</span><span>Import CSV</span></span></div></div>
+      <div class="cols">
+        <div class="card">
+          <div class="fg">
+            <div class="fd"><label>Name <i>Required</i></label><div class="in">Bola Adebisi</div></div>
+            <div class="fd"><label>Phone / WhatsApp <i>Required</i></label><div class="in"><span class="mu">+234 ▾</span>802 000 0021</div></div>
+            <div class="fd full"><label>Source</label><div class="chips"><span class="cp on">WhatsApp</span><span class="cp">Instagram</span><span class="cp">Facebook</span><span class="cp">Walk-in</span><span class="cp">Referral</span><span class="cp">Phone call</span><span class="cp">Website</span><span class="cp">Other</span></div></div>
+            <div class="fd"><label>Interest</label><div class="in">2 Ankara co-ords, size 12</div></div>
+            <div class="fd"><label>Deal value in Naira <i>Optional<span class="mark">New field · to confirm</span></i></label><div class="in"><span class="mu">₦</span>84,000</div></div>
+            <div class="fd"><label>Stage</label><div class="in">New <span class="mu" style="margin-left:auto">▾</span></div></div>
+            <div class="fd"><label>Follow-Up Date</label><div class="chips"><span class="cp">Today</span><span class="cp on">Tomorrow · Tue 23 Dec</span><span class="cp">In 3 days</span><span class="cp">Next week</span><span class="cp">Pick date</span></div></div>
+            <div class="fd full"><label>Notes <i>12 / 1,000</i></label><div class="in ta"><span>Saw the co-ord on our Instagram post.</span></div></div>
+          </div>
+          <div class="acts"><span class="pill">Save enquiry</span><span class="pill w">Save and add another</span><span class="pill tx">Cancel</span></div>
+        </div>
+        <div style="display:grid;gap:1em">
+          <div class="card inv"><h4><b class="ci gr"><svg class="ic" viewBox="0 0 24 24"><use href="#i-lock"/></svg></b>Your data stays yours</h4><div class="sm" style="line-height:1.55">Saved on this phone and your account. Nothing is sent to customers.</div></div>
+          <div class="card"><h4><b class="ci or"><svg class="ic" viewBox="0 0 24 24"><use href="#i-cal"/></svg></b>Never forgotten</h4><div class="sm" style="line-height:1.55">Every enquiry gets a follow-up date. It will appear in Due Today on that day.</div></div>
+          <div class="card"><h4>Already in your list?</h4><div class="sm" style="line-height:1.55">If this number is saved, you will see a warning with the customer's name and stage before you save.</div></div>
+        </div>
+      </div>
+      <div class="toast"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Enquiry saved. Follow-up set for Tomorrow<u>Undo</u><u>Add another</u></div>
+    </main>
+  </div></div></div>
+  <div class="cap"><b>Enquiry &amp; Lead Capture</b><span>2 / 5</span></div>
+  <div class="notes"><p><b>Fast on a phone</b>Only name and number are required, so saving takes a few taps.</p><p><b>Follow-up date built in</b>Today, Tomorrow or any date, set in one tap.</p><p><b>Deal value in Naira</b>An optional field so your totals show real money (to confirm).</p></div>
+</div></section>
+
+<!-- 2 CSV import (light) -->
+<section class="sec" id="import"><div class="page">
+  <h2>Already have a list? <em>Import</em> it</h2>
+  <p class="sub">Preview first. Fix mistakes before anything is saved.</p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">app.salespilot.example/add-enquiry/import</span><span class="sd">Sample data</span></div>
+  <div class="ui">
+    <aside class="sb"><div class="ws"><b class="av" style="--h:220">A</b><div><div class="nm">Amaka's Workspace</div><div class="sm">Sample data</div></div></div><h6>Overview</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Dashboard</a><h6>Enquiries</h6><a class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline<small>20</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today<small>10</small></a><h6>Messages</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates<small>8</small></a><h6>System</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>Settings</a><div class="foot">Nothing is sent to customers. You copy and send it yourself on WhatsApp.</div></aside>
+    <main class="mn">
+      <div class="hdr"><div class="brand"><b class="mk"></b><div><div class="nm">Amaka's Workspace</div><div class="sm">Fashion &amp; skincare, Lagos</div></div></div><nav class="pn2"><span>Dashboard</span><span>Pipeline<small>20</small></span><span>Due Today<small>10</small></span><span>Templates</span><span>More ▾</span></nav><div class="avs"><span class="bell"></span><b class="av" style="--h:220">AM</b></div></div>
+      <div class="top"><div><h3>Import your list</h3><p>Bring your enquiries from a spreadsheet (CSV file).</p></div><div class="sp"><span class="seg"><span>Add enquiry</span><span class="on">Import CSV</span></span></div></div>
+      <div class="card" style="display:flex;gap:1.6em;align-items:center;flex-wrap:wrap">
+        <div class="step dn"><b><svg class="ic" style="width:.9em;height:.9em"><use href="#i-check"/></svg></b>Upload</div><div class="step dn"><b><svg class="ic" style="width:.9em;height:.9em"><use href="#i-check"/></svg></b>Map columns</div><div class="step on"><b>3</b>Preview</div>
+        <span class="cp" style="margin-left:auto;display:inline-flex;gap:.5em;align-items:center"><svg class="ic" viewBox="0 0 24 24"><use href="#i-file"/></svg>december-enquiries.csv · 4 rows</span>
+      </div>
+      <div class="card inv" style="padding-block:1.1em"><div class="sum"><b style="font-weight:300;font-size:1.9em;letter-spacing:-.03em">3 of 4 ready to import</b><div class="meter"><i style="width:75%"></i><i style="width:25%"></i></div><div class="chips"><span class="cp on">All 4</span><span class="cp">Ready 3</span><span class="cp">Fix needed 1</span><span class="cp">Duplicates 0</span></div></div></div>
+      <div class="card">
+        <div class="tbl">
+          <div class="th">Name</div><div class="th">Phone</div><div class="th">Source</div><div class="th">Interest</div><div class="th">Stage</div><div class="th">Follow-Up</div><div class="th">Status</div>
+          <div class="nm">Kehinde Alabi</div><div>+234 802 000 0017</div><div>Instagram</div><div class="ell">Ankara 2-piece co-ord</div><div>Contacted</div><div>Wed 17 Dec</div><div><span class="b w">Ready</span></div>
+          <div class="nm">Ini-Abasi Udoh</div><div>+234 906 000 0018</div><div>Phone call</div><div class="ell">Retinol cream</div><div>New</div><div>Tue 23 Dec</div><div><span class="b w">Ready</span></div>
+          <div class="nm">Tamuno Briggs</div><div class="bad">+234 803 000 05</div><div>WhatsApp</div><div class="ell">Aso-oke wedding guest set</div><div>Replied</div><div>Fri 26 Dec</div><div><span class="b o">Fix needed</span></div>
+          <div class="why"><svg class="ic" viewBox="0 0 24 24"><use href="#i-alert"/></svg>Row 3: Phone looks short: +234 803 000 05. Tap the number to correct it.</div>
+          <div class="nm">Rahma Garba</div><div>+234 808 000 0020</div><div>Walk-in</div><div class="ell">3 parcels Lagos to Ibadan</div><div>Won</div><div class="sm">None</div><div><span class="b w">Ready</span></div>
+        </div>
+      </div>
+      <div class="card" style="display:flex;gap:2em;align-items:center;flex-wrap:wrap">
+        <div><div class="sm" style="margin-bottom:.5em">Rows that need fixing</div><div class="rad"><span><i class="on"></i>Skip them for now</span><span><i></i>Fix them first</span></div></div>
+        <div><div class="sm" style="margin-bottom:.5em">If a number is already saved</div><div class="rad"><span><i class="on"></i>Skip duplicates</span><span><i></i>Update existing</span></div></div>
+        <span class="pill" style="margin-left:auto">Import 3 leads</span>
+      </div>
+    </main>
+  </div></div></div>
+  <div class="cap"><b>CSV import preview</b><span>2 / 5</span></div>
+  <div class="notes"><p><b>Preview before saving</b>See every row first. Nothing is imported until you say so.</p><p><b>Problems in plain words</b>Short numbers and duplicates are flagged with a reason.</p><p><b>Fix on the spot</b>Correct a cell in the preview, or skip the row.</p></div>
+</div></section>
+
+<!-- 3 Pipeline (dark) -->
+<section class="sec" id="pipeline"><div class="page">
+  <h2>See where every sale <em>stands</em></h2>
+  <p class="sub">One board. Late and cold customers stand out in red.</p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">app.salespilot.example/pipeline</span><span class="sd">Sample data</span></div>
+  <div class="ui dk">
+    <aside class="sb" style="width:15em"><div class="ws"><b class="av" style="--h:220">A</b><div><div class="nm">Amaka's Workspace</div><div class="sm">Sample data</div></div></div><h6>Overview</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Dashboard</a><h6>Enquiries</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</a><a class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline<small>20</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today<small>10</small></a><h6>Messages</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates<small>8</small></a><h6>System</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>Settings</a></aside>
+    <main class="mn" style="padding-right:1em">
+      <div class="hdr"><div class="brand"><b class="mk"></b><div><div class="nm">Amaka's Workspace</div><div class="sm">Fashion &amp; skincare, Lagos</div></div></div><nav class="pn2"><span>Dashboard</span><span>Pipeline<small>20</small></span><span>Due Today<small>10</small></span><span>Templates</span><span>More ▾</span></nav><div class="avs"><span class="bell"></span><b class="av" style="--h:220">AM</b></div></div>
+      <div class="top"><div><h3>Pipeline</h3><p>20 enquiries · ₦2,075,000 still open</p></div><div class="sp"><span class="seg"><span class="on">Board</span><span>List</span></span><span class="pill"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</span></div></div>
+      <div class="tool"><div class="search" style="width:14em"><svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg>Search</div><span class="cp">Source ▾</span><span class="cp">Overdue</span><span class="cp">Going Cold</span></div>
+      <div class="bd">
+        <div class="cl"><div class="ch">New <small>4</small></div><div class="tv">₦206,000</div>
+          <div class="lc"><div class="l1"><span class="fl ell">Hauwa Abdullahi</span><b class="av" style="--h:200">AM</b></div><div class="sm ell">Vitamin C serum + sunscreen</div><div class="l3"><span class="b d">Due Today</span></div><div class="l4"><span class="src w"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></span><b>₦38,500</b></div></div>
+          <div class="lc"><div class="l1"><span class="fl ell">Musa Danjuma</span><b class="av" style="--h:260">AM</b></div><div class="sm ell">Pickup of 8 cartons</div><div class="l3"><span class="b d">Due Today</span></div><div class="l4"><span class="src j"><svg class="ic" viewBox="0 0 24 24"><use href="#i-tag"/></svg></span><b>₦56,000</b></div></div>
+          <div class="lc"><div class="l1"><span class="fl ell">Amina Yusuf</span><b class="av" style="--h:20">AM</b></div><div class="sm ell">Small chops platter, 25 people</div><div class="l3"><span class="b d">Due Today</span></div><div class="l4"><span class="src w"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></span><b>₦87,500</b></div></div>
+          <div class="lc"><div class="l1"><span class="fl ell">Ini-Abasi Udoh</span><b class="av" style="--h:300">AM</b></div><div class="sm ell">Retinol cream</div><div class="l4"><span class="src p"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ph"/></svg></span>Tomorrow<b>₦24,000</b></div></div>
+        </div>
+        <div class="cl"><div class="ch">Contacted <small>5</small></div><div class="tv">₦501,000</div>
+          <div class="lc"><div class="l1"><span class="fl ell">Tunde Bakare</span><b class="av" style="--h:120">AM</b></div><div class="sm ell">15 parcels a week, Island to Mainland</div><div class="l3"><span class="b d">Due Today</span></div><div class="l4"><span class="src i"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ig"/></svg></span><b>₦120,000</b></div></div>
+          <div class="lc na"><div class="l1"><span class="fl ell">Ngozi Umeh</span><b class="av" style="--h:340">AM</b></div><div class="sm ell">2 lace bubu</div><div class="l3"><span class="b o">Overdue 1d</span></div><div class="l4"><span class="src i"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ig"/></svg></span><b>₦64,000</b></div></div>
+          <div class="lc na inv"><div class="l1"><span class="fl ell">Emeka Nwosu</span><b class="av" style="--h:30">AM</b></div><div class="sm ell">40 packs small chops</div><div class="l3"><span class="b o">Overdue 3d</span><span class="b g">Going Cold</span></div><div class="l4"><span class="src j"><svg class="ic" viewBox="0 0 24 24"><use href="#i-tag"/></svg></span><b>₦180,000</b></div></div>
+          <div class="lc na"><div class="l1"><span class="fl ell">Seyi Ogunleye</span><b class="av" style="--h:160">AM</b></div><div class="sm ell">Agbada set</div><div class="l3"><span class="b o">Overdue 2d</span><span class="b g">Going Cold</span></div><div class="l4"><span class="src w"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></span><b>₦95,000</b></div></div>
+          <div class="lc na"><div class="l1"><span class="fl ell">Kehinde Alabi</span><b class="av" style="--h:340">AM</b></div><div class="sm ell">Ankara 2-piece co-ord</div><div class="l3"><span class="b o">Overdue 5d</span><span class="b g">Going Cold</span></div><div class="l4"><span class="src i"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ig"/></svg></span><b>₦42,000</b></div></div>
+        </div>
+        <div class="cl"><div class="ch">Replied <small>5</small></div><div class="tv">₦1,368,000</div>
+          <div class="lc"><div class="l1"><span class="fl ell">Adaeze Okonkwo</span><b class="av" style="--h:280">AM</b></div><div class="sm ell">3 Ankara gowns for owambe</div><div class="l3"><span class="b d">Due Today</span></div><div class="l4"><span class="src w"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></span><b>₦135,000</b></div></div>
+          <div class="lc"><div class="l1"><span class="fl ell">Chinedu Eze</span><b class="av" style="--h:60">AM</b></div><div class="sm ell">Naming ceremony, 150 guests</div><div class="l3"><span class="b d">Due Today</span></div><div class="l4"><span class="src r"><svg class="ic" viewBox="0 0 24 24"><use href="#i-us"/></svg></span><b>₦750,000</b></div></div>
+          <div class="lc"><div class="l1"><span class="fl ell">Yetunde Salami</span><b class="av" style="--h:190">AM</b></div><div class="sm ell">5 senator outfits, corporate</div><div class="l4"><span class="src k"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pe"/></svg></span>Tomorrow<b>₦275,000</b></div></div>
+          <div class="lc"><div class="l1"><span class="fl ell">Zainab Bello</span><b class="av" style="--h:240">AM</b></div><div class="sm ell">Shea butter + black soap set</div><div class="l4"><span class="src i"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ig"/></svg></span>Wed 24 Dec<b>₦28,000</b></div></div>
+          <div class="lc"><div class="l1"><span class="fl ell">Tamuno Briggs</span><b class="av" style="--h:100">AM</b></div><div class="sm ell">Aso-oke wedding guest set</div><div class="l4"><span class="src w"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></span>Fri 26 Dec<b>₦180,000</b></div></div>
+        </div>
+        <div class="cl"><div class="ch">Won <small>4</small></div><div class="tv">₦409,000</div>
+          <div class="lc sm1"><div class="l1"><span class="fl ell">Ibrahim Musa</span></div><div class="l3"><span class="b w">Won</span></div><div class="l4"><b style="margin:0">₦210,000</b></div></div>
+          <div class="lc sm1"><div class="l1"><span class="fl ell">Folake Adeyemi</span></div><div class="l3"><span class="b w">Won</span></div><div class="l4"><b style="margin:0">₦46,000</b></div></div>
+          <div class="more">+ 2 more</div>
+        </div>
+        <div class="cl"><div class="ch">Lost <small>2</small></div><div class="tv">₦352,000</div>
+          <div class="lc sm1"><div class="l1"><span class="fl ell">Blessing Ekanem</span></div><div class="l3"><span class="b l">Lost</span></div><div class="l4"><b style="margin:0">₦52,000</b></div></div>
+          <div class="lc sm1"><div class="l1"><span class="fl ell">Obinna Madu</span></div><div class="l3"><span class="b l">Lost</span></div><div class="l4"><b style="margin:0">₦300,000</b></div></div>
+        </div>
+      </div>
+    </main>
+    <aside class="pn">
+      <div class="inv" style="border-radius:1.4em;padding:1.1em;display:grid;gap:.8em"><div class="hd"><b class="av" style="--h:30">EN</b><div><h3>Emeka Nwosu</h3><div class="sm">Added by Amaka</div></div><span class="x"><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg></span></div>
+      <div class="chips" style="align-items:center"><span class="sel1">Contacted ▾</span><span class="b o">Overdue 3d</span><span class="b g">Going Cold</span></div></div>
+      <div><h5>Contact</h5><div style="display:flex;align-items:center;gap:.6em"><span class="src j"><svg class="ic" viewBox="0 0 24 24"><use href="#i-tag"/></svg></span><span class="nm">+234 810 000 0008</span><span style="margin-left:auto;display:flex;gap:.4em"><span class="ib" style="color:#22b455"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></span><span class="ib"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ph"/></svg></span><span class="ib"><svg class="ic" viewBox="0 0 24 24"><use href="#i-copy"/></svg></span></span></div></div>
+      <div><h5>Quick actions</h5><div class="chips"><span class="pill s"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Mark Followed Up</span><span class="pill w s">Copy template</span><span class="pill w s">Set follow-up date</span><span class="pill w s">Mark Won</span><span class="pill w s">Mark Lost</span></div></div>
+      <hr>
+      <div><div class="kv"><span>Interest</span><span>40 packs small chops</span></div><div class="kv"><span>Deal value</span><span>₦180,000</span></div><div class="kv"><span>Follow-up</span><span style="color:var(--od)">Fri 19 Dec</span></div></div>
+      <hr>
+      <div><h5>Notes</h5><div class="in" style="margin-bottom:.6em"><span class="mu">Add a note…</span><span class="pill s" style="margin-left:auto">Add note</span></div><div class="note">Office end-of-year party. Went quiet after quote.<small>Amaka · last contact 15 Dec</small></div></div>
+    </aside>
+  </div></div></div>
+  <div class="cap"><b>Sales Pipeline Board with Lead Detail</b><span>3 / 5</span></div>
+  <div class="notes"><p><b>Late and cold stand out</b>Red Overdue and Going Cold badges, always with text.</p><p><b>Open anyone for the full story</b>Contact details, notes and quick actions in a side panel.</p><p><b>Change stage in one move</b>Drag a card, or pick a stage from the menu.</p></div>
+</div></section>
+
+<!-- 4 Due Today (light) -->
+<section class="sec" id="due"><div class="page">
+  <h2>Know who to message <em>today</em></h2>
+  <p class="sub">A short list. One tap to tick each person off.</p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">app.salespilot.example/due-today</span><span class="sd">Sample data</span></div>
+  <div class="ui">
+    <aside class="sb"><div class="ws"><b class="av" style="--h:220">A</b><div><div class="nm">Amaka's Workspace</div><div class="sm">Sample data</div></div></div><h6>Overview</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Dashboard</a><h6>Enquiries</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline<small>20</small></a><a class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today<small>10</small></a><h6>Messages</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates<small>8</small></a><h6>System</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>Settings</a><div class="foot">Nothing is sent to customers. You copy and send it yourself on WhatsApp.</div></aside>
+    <main class="mn">
+      <div class="hdr"><div class="brand"><b class="mk"></b><div><div class="nm">Amaka's Workspace</div><div class="sm">Fashion &amp; skincare, Lagos</div></div></div><nav class="pn2"><span>Dashboard</span><span>Pipeline<small>20</small></span><span>Due Today<small>10</small></span><span>Templates</span><span>More ▾</span></nav><div class="avs"><span class="bell"></span><b class="av" style="--h:220">AM</b></div></div>
+      <div class="top"><div><h3>Due Today</h3><p>Mon 22 Dec · 10 follow-ups</p></div><div class="sp"><div class="tabs"><span class="cp on">All</span><span class="cp">Overdue <small>4</small></span><span class="cp">Today <small>6</small></span><span class="cp">Going Cold <small>3</small></span></div></div></div>
+      <div class="dcols">
+        <div>
+          <div class="grp">Overdue <small>4</small></div>
+          <div class="item"><div class="rw"><b class="av" style="--h:340">KA</b><div class="fl"><div class="nm">Kehinde Alabi <span class="src i" style="vertical-align:middle;margin-left:.3em"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ig"/></svg></span></div><div class="sm ell">Ankara 2-piece co-ord · Asked for colour options, never replied after photos.</div></div><span class="b o">Overdue 5d</span><span class="b g">Going Cold</span></div><div class="acts"><span class="pill s"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Mark Followed Up</span><span class="pill w s"><svg class="ic" viewBox="0 0 24 24"><use href="#i-copy"/></svg>Copy message</span><span class="pill t s">Snooze</span></div></div>
+          <div class="item"><div class="rw"><b class="av" style="--h:30">EN</b><div class="fl"><div class="nm">Emeka Nwosu <span class="src j" style="vertical-align:middle;margin-left:.3em"><svg class="ic" viewBox="0 0 24 24"><use href="#i-tag"/></svg></span></div><div class="sm ell">40 packs small chops · Went quiet after quote.</div></div><span class="b o">Overdue 3d</span><span class="b g">Going Cold</span><span class="pill s"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Mark Followed Up</span></div></div>
+          <div class="more" style="text-align:left;padding:0 0 .8em 1em">+ 2 more overdue</div>
+          <div class="grp">Today <small>6</small></div>
+          <div class="item done"><div class="rw"><b class="av" style="--h:120">TB</b><div class="fl"><div class="nm">Tunde Bakare</div><div class="sm ell">15 parcels a week · Sent rate card, waiting.</div></div><span class="b w">Followed Up</span></div></div>
+          <div class="item inv"><div class="rw"><b class="av" style="--h:280">AO</b><div class="fl"><div class="nm">Adaeze Okonkwo <span class="src w" style="vertical-align:middle;margin-left:.3em"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></span></div><div class="sm ell">3 Ankara gowns for owambe · Asked for discount. Next up</div></div><span class="b r">Replied</span><span class="b d">Due Today</span></div>
+            <div class="draft"><small><svg class="ic" style="width:1em;height:1em"><use href="#i-msg"/></svg>Drafted for you · Price/Offer</small>Hi <mark>Adaeze</mark>, the <mark>3 Ankara gowns</mark> are <mark>₦135,000</mark>. If you order before <mark>Wed 24 Dec</mark>, I'll add free delivery within Lagos. Part payment of 50% secures it, balance on delivery.</div>
+            <div class="acts"><span class="pill"><svg class="ic" viewBox="0 0 24 24"><use href="#i-copy"/></svg>Copy message</span><span class="pill w">Open WhatsApp</span><span class="pill tx">Not now</span><span class="pill g" style="margin-left:auto"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Mark Followed Up</span></div></div>
+          <div class="item"><div class="rw"><b class="av" style="--h:200">HA</b><div class="fl"><div class="nm">Hauwa Abdullahi</div><div class="sm ell">Vitamin C serum + sunscreen · Asked “DM for price?”</div></div><span class="b n">New</span><span class="pill s"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Mark Followed Up</span></div></div>
+          <div class="more" style="text-align:left;padding:0 0 .4em 1em">+ 3 more today</div>
+        </div>
+        <div style="display:grid;gap:1em">
+          <div class="gauge inv"><svg viewBox="0 0 140 76"><path d="M10 70A60 60 0 0 1 130 70" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="12" stroke-linecap="round"/><path d="M10 70A60 60 0 0 1 130 70" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="18.8 200"/></svg><strong>1 of 10</strong><span>followed up today</span></div>
+          <div class="card"><div class="tr2"><span>Overdue first</span><i class="tgl"></i></div><div class="tr2"><span>Going Cold only</span><i class="tgl off"></i></div><div class="sm" style="line-height:1.55;margin-top:.6em">Tap <b style="font-weight:500;color:var(--ink)">Mark Followed Up</b> and the row clears. Made a mistake? Undo is right there.</div></div>
+        </div>
+      </div>
+      <div class="toast"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Followed up Tunde Bakare · next follow-up in 3 days<u>Undo</u><u>Change date</u></div>
+    </main>
+  </div></div></div>
+  <div class="cap"><b>Follow-Up Queue, Due Today</b><span>4 / 5</span></div>
+  <div class="notes"><p><b>Late first, then today</b>The oldest follow-ups sit at the top, so nobody slips.</p><p><b>One tap: Mark Followed Up</b>The row clears and your progress moves.</p><p><b>A message ready to copy</b>Check it, copy it, send it yourself on WhatsApp.</p></div>
+</div></section>
+
+<!-- 5 Templates (dark) -->
+<section class="sec" id="templates"><div class="page">
+  <h2>Messages that are <em>ready</em> to send</h2>
+  <p class="sub">Copy, paste into WhatsApp, done. Nothing is sent for you.</p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span class="url">app.salespilot.example/templates</span><span class="sd">Sample data</span></div>
+  <div class="ui dk">
+    <aside class="sb"><div class="ws"><b class="av" style="--h:220">A</b><div><div class="nm">Amaka's Workspace</div><div class="sm">Sample data</div></div></div><h6>Overview</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Dashboard</a><h6>Enquiries</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>Add enquiry</a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline<small>20</small></a><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today<small>10</small></a><h6>Messages</h6><a class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates<small>8</small></a><h6>System</h6><a><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>Settings</a><div class="foot">Nothing is sent to customers. You copy and send it yourself on WhatsApp.</div></aside>
+    <main class="mn">
+      <div class="hdr"><div class="brand"><b class="mk"></b><div><div class="nm">Amaka's Workspace</div><div class="sm">Fashion &amp; skincare, Lagos</div></div></div><nav class="pn2"><span>Dashboard</span><span>Pipeline<small>20</small></span><span>Due Today<small>10</small></span><span>Templates</span><span>More ▾</span></nav><div class="avs"><span class="bell"></span><b class="av" style="--h:220">AM</b></div></div>
+      <div class="top"><div><h3>Message templates</h3><p>8 templates in 4 categories</p></div><div class="sp"><div class="search"><svg class="ic" viewBox="0 0 24 24"><use href="#i-search"/></svg>Search templates</div><span class="pill"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>New template</span></div></div>
+      <div class="card" style="display:flex;align-items:center;gap:1em;flex-wrap:wrap"><span class="sm">Fill for lead</span><span class="sel1"><b class="av" style="--h:280;width:1.8em;height:1.8em;font-size:.7em">AO</b>Adaeze Okonkwo ▾</span><span class="sm" style="margin-left:auto">Names and items fill in automatically</span></div>
+      <div class="tabs"><span class="cp">First Reply <small>2</small></span><span class="cp on">Follow-Up Nudge <small>2</small></span><span class="cp">Price/Offer <small>2</small></span><span class="cp">Cold Lead Re-engagement <small>2</small></span></div>
+      <div class="tg">
+        <div class="item inv"><div class="rw"><b class="ci or"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg></b><div class="fl"><div class="nm">Gentle check-in</div><div class="sm">Follow-Up Nudge</div></div></div>
+          <div class="draft"><small>Preview for Adaeze</small>Hi <mark>Adaeze</mark>, just checking in on the <mark>3 Ankara gowns</mark> I sent yesterday. Do you have any questions? I can hold it for you till <mark>Wed 24 Dec</mark>.</div>
+          <div class="acts"><span class="pill g"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Copied</span><span class="pill w">Open WhatsApp</span><span class="pill tx">Edit</span></div></div>
+        <div class="item"><div class="rw"><b class="ci or"><svg class="ic" viewBox="0 0 24 24"><use href="#i-cal"/></svg></b><div class="fl"><div class="nm">Slots filling up</div><div class="sm">Follow-Up Nudge</div></div></div>
+          <div class="draft"><small>Preview for Adaeze</small>Hello <mark>Adaeze</mark>, hope your day is going well. Abeg, have you decided on the <mark>3 Ankara gowns</mark>? Slots for <mark>24 Dec</mark> are filling up, so I want to make sure you get yours.</div>
+          <div class="acts"><span class="pill"><svg class="ic" viewBox="0 0 24 24"><use href="#i-copy"/></svg>Copy Message</span><span class="pill w">Open WhatsApp</span><span class="pill tx">Edit</span></div></div>
+      </div>
+      <div class="mini">
+        <div class="item"><div class="rw"><b class="ci bl" style="width:2.2em;height:2.2em"><svg class="ic" style="width:1.1em;height:1.1em"><use href="#i-msg"/></svg></b><div class="nm">First Reply</div><span class="sm" style="margin-left:auto">2</span></div><p>Hello {name}, thank you for reaching out to {business}. Yes, it's available…</p></div>
+        <div class="item"><div class="rw"><b class="ci gr" style="width:2.2em;height:2.2em"><svg class="ic" style="width:1.1em;height:1.1em"><use href="#i-tag"/></svg></b><div class="nm">Price/Offer</div><span class="sm" style="margin-left:auto">2</span></div><p>Hi {name}, the {item} is ₦{price}. If you order before {date}, I'll add free delivery…</p></div>
+        <div class="item"><div class="rw"><b class="ci pu" style="width:2.2em;height:2.2em"><svg class="ic" style="width:1.1em;height:1.1em"><use href="#i-snow"/></svg></b><div class="nm">Cold Lead Re-engagement</div><span class="sm" style="margin-left:auto">2</span></div><p>Hello {name}, it's been a while since we talked about {item}. We just restocked…</p></div>
+      </div>
+      <div class="toast"><svg class="ic" viewBox="0 0 24 24"><use href="#i-check"/></svg>Copied. Paste it into WhatsApp to send<u>Mark followed up</u></div>
+    </main>
+  </div></div></div>
+  <div class="cap"><b>Message &amp; Offer Templates</b><span>5 / 5</span></div>
+  <div class="notes"><p><b>Four categories</b>First Reply, Follow-Up Nudge, Price/Offer and Cold Lead Re-engagement.</p><p><b>Filled in for each customer</b>Name, item and price drop in for you.</p><p><b>One tap: Copy Message</b>Paste into WhatsApp and send it yourself.</p></div>
+</div></section>
+
+<!-- Mobile -->
+<section class="sec" id="mobile"><div class="page">
+  <h2><span class="g">Desktop.</span> <em>Mobile.</em></h2>
+  <p class="sub">Most owners work from a phone, so every screen is built for thumbs first.</p>
+  <div class="row2">
+    <div class="phw"><div class="ph"><div class="sc ui dk"><span class="isl"></span>
+      <div class="st"><span>9:41</span><span>●●●</span></div>
+      <div class="pad">
+        <div><h3>Due Today</h3><div class="sm">Mon 22 Dec · 10 follow-ups</div></div>
+        <div class="pbar"><i></i></div>
+        <div class="chips"><span class="cp on">All</span><span class="cp">Overdue 4</span><span class="cp">Today 6</span></div>
+        <div class="item"><div class="rw"><b class="av" style="--h:340">KA</b><div class="fl"><div class="nm">Kehinde Alabi</div><div class="sm ell">Ankara 2-piece co-ord</div></div></div><div class="chips" style="margin-top:.6em"><span class="b o">Overdue 5d</span><span class="b g">Going Cold</span></div><div class="acts" style="margin-top:.7em"><span class="pill s">Mark Followed Up</span><span class="pill w s">Copy</span></div></div>
+        <div class="item inv"><div class="rw"><b class="av" style="--h:280">AO</b><div class="fl"><div class="nm">Adaeze Okonkwo</div><div class="sm ell">3 Ankara gowns</div></div><span class="b d">Today</span></div><div class="draft" style="margin-top:.6em;font-size:.82em;padding:.8em"><mark>Adaeze</mark>, the <mark>3 Ankara gowns</mark> are <mark>₦135,000</mark>. Order before <mark>Wed 24 Dec</mark> for free Lagos delivery.</div><div class="acts" style="margin-top:.7em"><span class="pill s">Copy message</span><span class="pill t s">Not now</span></div></div>
+      </div>
+      <div class="tab"><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Home</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline</span><span class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>More</span></div>
+    </div></div><div class="cap"><b>Due Today</b><span>Phone</span></div></div>
+
+    <div class="phw"><div class="ph"><div class="sc ui"><span class="isl"></span>
+      <div class="st"><span>9:41</span><span>●●●</span></div>
+      <div class="pad">
+        <div><h3>Add enquiry</h3><div class="sm">Name and number are all you need.</div></div>
+        <div class="fd"><label>Name</label><div class="in">Bola Adebisi</div></div>
+        <div class="fd"><label>Phone / WhatsApp</label><div class="in"><span class="mu">+234 ▾</span>802 000 0021</div></div>
+        <div class="fd"><label>Source</label><div class="chips" style="flex-wrap:nowrap;overflow:hidden"><span class="cp on">WhatsApp</span><span class="cp">Instagram</span><span class="cp">Facebook</span></div></div>
+        <div class="fd"><label>Follow-Up Date</label><div class="chips"><span class="cp">Today</span><span class="cp on">Tomorrow</span><span class="cp">In 3 days</span></div></div>
+        <div class="in" style="justify-content:space-between"><span>More details</span><span class="mu">▾</span></div>
+      </div>
+      <span class="pill save">Save enquiry</span>
+    </div></div><div class="cap"><b>Add enquiry</b><span>Phone</span></div></div>
+
+    <div class="phw"><div class="ph"><div class="sc ui dk"><span class="isl"></span>
+      <div class="st"><span>9:41</span><span>●●●</span></div>
+      <div class="pad">
+        <div><h3>Pipeline</h3><div class="sm">20 enquiries</div></div>
+        <div class="chips" style="flex-wrap:nowrap;overflow:hidden"><span class="cp">New 4</span><span class="cp on">Contacted 5</span><span class="cp">Replied 5</span><span class="cp">Won 4</span></div>
+        <div class="item lc na inv" style="display:grid"><div class="l1"><span class="fl ell">Emeka Nwosu</span><span class="nm">₦180,000</span></div><div class="sm ell">40 packs small chops</div><div class="l3"><span class="b o">Overdue 3d</span><span class="b g">Going Cold</span></div></div>
+        <div class="item lc na" style="display:grid"><div class="l1"><span class="fl ell">Seyi Ogunleye</span><span class="nm">₦95,000</span></div><div class="sm ell">Agbada set</div><div class="l3"><span class="b o">Overdue 2d</span><span class="b g">Going Cold</span></div></div>
+        <div class="item lc" style="display:grid"><div class="l1"><span class="fl ell">Tunde Bakare</span><span class="nm">₦120,000</span></div><div class="sm ell">15 parcels a week</div><div class="l3"><span class="b d">Due Today</span></div></div>
+      </div>
+      <div class="fab"><svg class="ic" style="width:1.6em;height:1.6em"><use href="#i-plus"/></svg></div>
+      <div class="tab"><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Home</span><span class="on"><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg>Pipeline</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Due Today</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg>Templates</span><span><svg class="ic" viewBox="0 0 24 24"><use href="#i-gear"/></svg>More</span></div>
+    </div></div><div class="cap"><b>Pipeline</b><span>Phone</span></div></div>
+  </div>
+  <div class="notes"><p><b>Thumb-friendly</b>Big buttons and a bottom menu, with a plus button always in reach.</p><p><b>No hidden gestures</b>Every action has a visible button.</p><p><b>Nothing to install</b>Works in your phone's browser as well as on a computer.</p></div>
+</div></section>
+
+<!-- Flow -->
+<section class="sec" id="flow"><div class="page">
+  <h2>From first enquiry to <em>follow-up</em></h2>
+  <p class="sub">How the screens connect, from the first sign-up to the daily follow-up.</p>
+  <div class="flow"><svg viewBox="0 0 1160 480" role="img" aria-label="Screen flow: Sign up, workspace setup and sign in lead to the Dashboard, which opens Add enquiry, Import CSV, Pipeline board, Due Today and Templates. Pipeline opens the Lead Detail panel and Won or Lost. Due Today and Templates copy a message, open WhatsApp outside Sales Pilot, then return to Mark Followed Up.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" fill="#9aa0ae"/></marker></defs>
+    <g fill="none" stroke="#b3b8c6" stroke-width="1.6" marker-end="url(#ar)">
+      <path d="M105 106V140"/>
+      <path d="M200 168C230 168 225 245 250 245"/>
+      <path d="M200 358C230 358 225 245 250 245"/>
+      <path d="M420 245C450 245 450 58 480 58"/>
+      <path d="M420 245C450 245 450 143 480 143"/>
+      <path d="M420 245C450 245 450 233 480 233"/>
+      <path d="M420 245C450 245 450 323 480 323"/>
+      <path d="M420 245C450 245 450 413 480 413"/>
+      <path d="M670 58H720"/><path d="M670 143H720"/><path d="M670 233H720"/>
+      <path d="M670 323C695 323 695 388 720 388"/><path d="M670 413C695 413 695 388 720 388"/>
+      <path d="M910 233H960"/>
+      <path d="M910 388C935 388 935 358 960 358" stroke-dasharray="5 5"/>
+      <path d="M1055 386V415"/>
+    </g>
+    <g>
+      <rect class="nd" x="10" y="50" width="190" height="56" rx="18"/><text x="105" y="84">Sign up</text>
+      <rect class="nd" x="10" y="140" width="190" height="56" rx="18"/><text x="105" y="174">Workspace setup</text>
+      <rect class="nd" x="10" y="330" width="190" height="56" rx="18"/><text x="105" y="364">Sign in</text>
+      <rect x="250" y="210" width="170" height="70" rx="22" fill="#0c0c0f"/><text x="335" y="250" style="fill:#fff;font-weight:500">Dashboard</text>
+      <rect class="nd" x="480" y="30" width="190" height="56" rx="18"/><text x="575" y="64">Add enquiry</text>
+      <rect class="nd" x="480" y="115" width="190" height="56" rx="18"/><text x="575" y="149">Import CSV</text>
+      <rect class="nd" x="480" y="205" width="190" height="56" rx="18"/><text x="575" y="239">Pipeline board</text>
+      <rect class="nd" x="480" y="295" width="190" height="56" rx="18"/><text x="575" y="329">Due Today</text>
+      <rect class="nd" x="480" y="385" width="190" height="56" rx="18"/><text x="575" y="419">Templates</text>
+      <rect class="nd" x="720" y="30" width="190" height="56" rx="18"/><text x="815" y="64">Saved · follow-up set</text>
+      <rect class="nd" x="720" y="115" width="190" height="56" rx="18"/><text x="815" y="149">Map · preview · import</text>
+      <rect class="nd" x="720" y="205" width="190" height="56" rx="18"/><text x="815" y="239">Lead Detail panel</text>
+      <rect class="nd" x="720" y="360" width="190" height="56" rx="18"/><text x="815" y="394">Copy message</text>
+      <rect class="nd" x="960" y="205" width="190" height="56" rx="18"/><text x="1055" y="239">Mark Won / Lost</text>
+      <rect class="nd" x="960" y="330" width="190" height="56" rx="18" stroke-dasharray="6 5"/><text x="1055" y="356">Open WhatsApp</text><text class="s" x="1055" y="374">outside Sales Pilot</text>
+      <rect x="960" y="415" width="190" height="56" rx="18" fill="#e6f6ec" stroke="#bfe5cf"/><text x="1055" y="449" style="fill:#12663a;font-weight:500">Mark Followed Up</text>
+      <text class="s" x="1055" y="60" style="font-size:13px">Sales Pilot never sends</text><text class="s" x="1055" y="78" style="font-size:13px">messages. You copy, paste</text><text class="s" x="1055" y="96" style="font-size:13px">and send them yourself.</text>
+    </g>
+  </svg></div>
+  <div class="notes"><p><b>Everything starts at the Dashboard</b>One home screen leads to the other four.</p><p><b>Add from anywhere</b>The Add enquiry button is always in reach.</p><p><b>You stay in control</b>Messages are copied, never sent by the app.</p></div>
+</div></section>
+
+<!-- ============ 3. V1 FEATURES ============ -->
+<section class="sec" id="features"><div class="page">
+  <h2>What's in <em>Version 1</em></h2>
+  <p class="sub">Six things, built to work together. Nothing you will not use.</p>
+  <div class="bento">
+    <div class="t k c4"><div class="n"><b class="ci bl"><svg class="ic" viewBox="0 0 24 24"><use href="#i-lock"/></svg></b>01</div><h3>Sign up and set up your business</h3><p>Create your account, name your business and start in a few quick steps. Your sign-in keeps your enquiries private.</p></div>
+    <div class="t c2"><div class="n"><b class="ci gr"><svg class="ic" viewBox="0 0 24 24"><use href="#i-grid"/></svg></b>Included</div><h3>A dashboard in Naira</h3><p>Enquiries, today's follow-ups, cold leads and money won, all in one view.</p></div>
+    <div class="t c2"><div class="n"><b class="ci bl"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg></b>02</div><h3>Add enquiries, or import them</h3><p>Add one from WhatsApp or Instagram in a few taps. Or bring your spreadsheet, preview it and fix mistakes before saving.</p></div>
+    <div class="t c2"><div class="n"><b class="ci pu"><svg class="ic" viewBox="0 0 24 24"><use href="#i-board"/></svg></b>03</div><h3>One board, every stage</h3><p>New, Contacted, Replied, Won, Lost. Open any customer to read notes, change stage and record why you won or lost.</p></div>
+    <div class="t c2"><div class="n"><b class="ci or"><svg class="ic" viewBox="0 0 24 24"><use href="#i-clock"/></svg></b>04</div><h3>Follow-ups, due dates, Due Today</h3><p>A date on every enquiry, a daily list of who to message, and red warnings for late and going-cold customers.</p><small>Reminders appear inside the app. No push, email or SMS reminders in V1.</small></div>
+    <div class="t c3"><div class="n"><b class="ci cy"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></b>05</div><h3>Ready-made WhatsApp messages</h3><p>First reply, follow-up nudge, price or offer, and win-back messages. Copy in one tap, paste into WhatsApp and send it yourself.</p></div>
+    <div class="t c3"><div class="n"><b class="ci rd"><svg class="ic" viewBox="0 0 24 24"><use href="#i-cloud"/></svg></b>06</div><h3>Live on your own hosting</h3><p>Set up and launched on your hosting, with no paid third-party services needed. Works in your phone's browser and on a computer, in light and dark.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ 4. OUT OF SCOPE ============ -->
+<section class="sec band" id="scope"><div class="page">
+  <h2>Not in <em>Version 1</em></h2>
+  <p class="sub">Planned for Phase 2. Each item can be added later and is quoted separately.</p>
+  <div class="sc3">
+    <div class="gl"><b class="ci pu"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ph"/></svg></b><h3>Phone apps</h3><ul><li>Native iPhone and Android apps</li><li>V1 works in your phone's browser instead</li></ul><span class="tag">Phase 2</span></div>
+    <div class="gl"><b class="ci gr"><svg class="ic" viewBox="0 0 24 24"><use href="#i-msg"/></svg></b><h3>Connected and paid services</h3><ul><li>Live WhatsApp Business connection</li><li>Email sync</li><li>Third-party paid services such as AI (OpenAI, Claude), SMS and paid email</li></ul><span class="tag">Phase 2</span></div>
+    <div class="gl"><b class="ci or"><svg class="ic" viewBox="0 0 24 24"><use href="#i-us"/></svg></b><h3>Teams and billing</h3><ul><li>Multi-team permissions and helper logins</li><li>Billing and subscriptions</li></ul><span class="tag">Phase 2</span></div>
+  </div>
+  <p class="note2">In V1, one owner uses Sales Pilot. You copy messages and send them yourself.</p>
+</div></section>
+
+<footer class="end"><div class="endc"><i></i><b>Sales Pilot · working title</b><span>Visual demo and scope document. Mockups with sample data, not a working app.</span></div></footer>
+
+<script>
+var b=document.getElementById("mode");
+b.onclick=function(){
+ var go=function(){document.querySelectorAll(".ui").forEach(function(e){e.classList.toggle("dk")})};
+ if(!document.startViewTransition||matchMedia("(prefers-reduced-motion:reduce)").matches){go();return}
+ var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ document.startViewTransition(go).ready.then(function(){document.documentElement.animate({clipPath:["circle(0 at "+x+"px "+y+"px)","circle("+R+"px at "+x+"px "+y+"px)"]},{duration:550,easing:"cubic-bezier(.65,0,.15,1)",pseudoElement:"::view-transition-new(root)"});document.documentElement.animate({filter:["blur(0)","blur(6px)"],opacity:[1,.6]},{duration:550,easing:"ease-in",pseudoElement:"::view-transition-old(root)"})})
+};
+</script>
+</body>
+</html>
